@@ -145,7 +145,7 @@ The questions, the test, three task stories and every limit: [docs/ask-once-more
 
 ## See the proof
 
-Three checks, each with its scenario and its limits.
+Four checks, each with its scenario and its limits.
 
 ### On a real request
 
@@ -245,6 +245,14 @@ Their own notes mention some of these moves. None says "I wrote this in your voi
 | Plain line | 2.9 | 2.5 |
 
 **The weak points.** Kitestring replies slipped too. One told the person something false ("She was also the only one with sales on both days"). Another filed its own reading under what the owner decided. The run also found a fault in the kit: on Windows, writer chats read the PC's user name off their temporary folder. One judge knew the rule's text. All of it: [docs/evidence.md](docs/evidence.md#4-three-invented-requests).
+
+### On the finished work
+
+**The scenario.** Two of the invented requests above: the book club bug fix and the rainwater comparison. Fresh worker chats did the job from each published brief, and from the owner's own words passed straight through: 56 chats on Claude Fable 5.2 and Claude Haiku 5.5. Two blind judges marked the finished work against marking sheets written before any worker ran.
+
+**The result.** About equal, by the rule written before the test. The two requests went opposite ways, for both judges and both worker models: the work from Kitestring briefs ranked best on the bug fix, the work from plain-line briefs on the rainwater comparison. All 24 code fixes pass the run-the-code check. The claim stays where it was: the five lines improve the brief you paste.
+
+**The weak points.** Two requests, one each way, so the kind of task cannot be told apart from the request. Four deliveries per handoff and judge. One judge knew the rule's text. All of it: [docs/finished-work.md](docs/finished-work.md).
 
 > [!IMPORTANT]
 > **Limits, in plain sight.**
@@ -463,6 +471,7 @@ This page follows patterns from W3C's guidance on [making content usable for peo
 | Each line, what it makes the agent do and what it prevents | [docs/how-it-works.md](docs/how-it-works.md) |
 | The checks, with their weak points | [docs/evidence.md](docs/evidence.md) |
 | Two plain questions to ask after the first answer, and the test behind them | [docs/ask-once-more.md](docs/ask-once-more.md) |
+| Whether the brief changes the finished work: the test, its result and its limits | [docs/finished-work.md](docs/finished-work.md) |
 | The right file for your agent, and the traps | [docs/where-it-goes.md](docs/where-it-goes.md) |
 | The installer, one-project installs, undo | [docs/install.md](docs/install.md) |
 | To replay the check on your own request | [docs/replay-kit.md](docs/replay-kit.md) |

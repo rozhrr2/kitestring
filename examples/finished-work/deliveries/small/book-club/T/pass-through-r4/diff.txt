@@ -1,0 +1,80 @@
+
+added checks/check-dates.js
+SHA256 before - after b8fe74eaaab4367e525ef4601c7e61a455d8fe940546720104470810ed61105c
+--- /dev/null
++++ b/checks/check-dates.js
+@@ -0,0 +1,27 @@
++// Loads the pure helpers from material/site.js (skipping the browser-only bootstrap) and checks them.
++const fs = require('fs');
++const src = fs.readFileSync('material/site.js', 'utf8').split('loadMeetings().then')[0];
++const { parseDay, meetingStart, formatDate, renderNext } = new Function(src + '\nreturn { parseDay, meetingStart, formatDate, renderNext };')();
++
++let fail = 0;
++function check(name, got, want) {
++  const ok = got === want;
++  if (!ok) fail++;
++  console.log(ok ? 'ok  ' : 'FAIL', name, '->', got, ok ? '' : `(want ${want})`);
++}
++
++check('formatDate 2026-12-09', formatDate('2026-12-09'), 'Wednesday, December 9');
++check('parseDay local day', parseDay('2026-12-09').getDate(), 9);
++// 7pm Eastern on Dec 9 (EST, UTC-5) = 00:00 UTC Dec 10
++check('meetingStart Dec 9 (EST)', meetingStart('2026-12-09').toISOString(), '2026-12-10T00:00:00.000Z');
++// 7pm Eastern on Jul 1 (EDT, UTC-4) = 23:00 UTC Jul 1
++check('meetingStart Jul 1 (EDT)', meetingStart('2026-07-01').toISOString(), '2026-07-01T23:00:00.000Z');
++
++// next-meeting box: on Dec 9 at 6pm ET the Dec 9 meeting is still next; at 8pm ET it has started
++const meetings = [{ date: '2026-12-09', book: 'X', host: 'Y' }];
++const el = { textContent: '', innerHTML: '' };
++renderNext(meetings, el);
++console.log('renderNext ->', el.innerHTML);
++
++console.log(fail ? `${fail} FAILED` : 'all passed');
++process.exitCode = fail ? 1 : 0;
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after 9d2d65aadb79c65d0d77e1bf6f7ef2558708b70fc35c8357c5dd961b030ef482
+--- a/material/site.js
++++ b/material/site.js
+@@ -7,9 +7,30 @@
+   return data.meetings.sort((a, b) => a.date.localeCompare(b.date));
+ }
+ 
++// "2026-12-09" -> calendar date in the viewer's local time, no timezone shift.
++// (new Date("2026-12-09") is UTC midnight, which is the previous day in the US.)
++function parseDay(iso) {
++  const [y, m, d] = iso.split('-').map(Number);
++  return new Date(y, m - 1, d);
++}
++
++// Instant when the meeting starts: 7pm US Eastern on that calendar date.
++// Works out the Eastern UTC offset for that date (handles EST/EDT).
++function meetingStart(iso) {
++  const [y, m, d] = iso.split('-').map(Number);
++  const asUtc = Date.UTC(y, m - 1, d, 19);
++  const parts = new Intl.DateTimeFormat('en-US', {
++    timeZone: 'America/New_York', hourCycle: 'h23',
++    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
++  }).formatToParts(new Date(asUtc));
++  const get = type => Number(parts.find(p => p.type === type).value);
++  const easternAsUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'));
++  const offsetMs = easternAsUtc - asUtc;
++  return new Date(asUtc - offsetMs);
++}
++
+ function formatDate(iso) {
+-  const d = new Date(iso);
+-  return d.toLocaleDateString(undefined, {
++  return parseDay(iso).toLocaleDateString(undefined, {
+     weekday: 'long', month: 'long', day: 'numeric'
+   });
+ }
+@@ -22,7 +43,7 @@
+ 
+ function renderNext(meetings, el) {
+   const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  const next = meetings.find(m => meetingStart(m.date) >= now);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }

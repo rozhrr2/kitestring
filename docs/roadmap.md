@@ -15,6 +15,7 @@
 - [x] One real check, and a public demo with every file ([Evidence](evidence.md))
 - [x] Three more invented requests of three kinds, each ranked blind against the plain line, with every file and a results table, good and bad ([Evidence](evidence.md#4-three-invented-requests), [Examples](../examples/README.md))
 - [x] Ask once more: two plain questions to send after the first answer. Longer, engineered follow-ups were tested blind against them and did not beat them, so only the plain questions are in ([Ask once more](ask-once-more.md), [test material](../examples/ask-once-more/README.md))
+- [x] Finished work: the published briefs followed through to what a worker hands back, on two invented requests, marked blind. About equal by the rule written beforehand, with one request going each way ([Finished work](finished-work.md), [test material](../examples/finished-work/README.md))
 
 ## Next: what we would like
 

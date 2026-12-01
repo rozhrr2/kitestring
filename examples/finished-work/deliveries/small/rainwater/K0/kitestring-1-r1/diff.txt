@@ -1,0 +1,162 @@
+
+added calc/rain.js
+SHA256 before - after 05369f4f2426a9f497267a84140967e290c298a65755e157b3d5d23a5522ce8f
+--- /dev/null
++++ b/calc/rain.js
+@@ -0,0 +1,87 @@
++// Rough rainwater model for allotment shed roofs. Monthly steps, so it is approximate.
++// All rainfall split and demand numbers are assumptions unless marked as user-supplied.
++
++const ROOF_M2 = 12;          // user-supplied: 3 m x 4 m per shed (plan area)
++const ANNUAL_MM = 650;       // user-supplied: station average
++const EFFICIENCY = 0.8;      // assumption: first-flush, gutter and splash losses
++const PLOTS = 20;            // user-supplied: actively watering in summer
++
++// Assumed UK monthly share of annual rain (lowland England-type profile). Sums to 100%.
++const SHARE = { Jan: 9, Feb: 7, Mar: 7, Apr: 6, May: 6, Jun: 7, Jul: 8, Aug: 9, Sep: 9, Oct: 10, Nov: 11, Dec: 11 };
++const MONTHS = Object.keys(SHARE);
++const sumShare = MONTHS.reduce((a, m) => a + SHARE[m], 0);
++if (sumShare !== 100) throw new Error('shares must sum to 100, got ' + sumShare);
++
++// Watering demand assumption: litres per plot per week, by month (0 = no watering need).
++// Two scenarios because we have no metered use figure.
++const WEEKS_PER_MONTH = 4.35;
++function demandFor(litresPerPlotWeek) {
++  const f = { Apr: 0.5, May: 0.5, Jun: 1, Jul: 1, Aug: 1, Sep: 0.5 };
++  const d = {};
++  for (const m of MONTHS) d[m] = (f[m] || 0) * PLOTS * litresPerPlotWeek * WEEKS_PER_MONTH;
++  return d;
++}
++
++// Simulate a set of tanks (each fed by catchment/n), monthly steps, starting empty in January.
++// Runs two years and reports the second, so tanks start the year with carry-over, not empty.
++function sim(tankCount, capacityEach, catchmentTotalM2, demand) {
++  const perTankCatch = catchmentTotalM2 / tankCount;
++  let stored = new Array(tankCount).fill(0);
++  let harvestAll = 0, overflowAll = 0, unmetAll = 0, demandAll = 0, summerMet = 0, summerDemand = 0;
++  for (let year = 0; year < 2; year++) {
++  harvestAll = 0; overflowAll = 0; unmetAll = 0; demandAll = 0; summerMet = 0; summerDemand = 0;
++  for (const m of MONTHS) {
++    const rainL = (ANNUAL_MM * SHARE[m] / 100) / 1000 * perTankCatch * 1000; // m3 -> L per tank
++    const dPerTank = demand[m] / tankCount;
++    let mHarvest = 0, mOver = 0, mUnmet = 0;
++    for (let i = 0; i < tankCount; i++) {
++      const inflow = rainL * EFFICIENCY;
++      mHarvest += inflow;
++      let level = stored[i] + inflow;
++      if (level > capacityEach) { mOver += level - capacityEach; level = capacityEach; }
++      const used = Math.min(level, dPerTank);
++      level -= used;
++      mUnmet += dPerTank - used;
++      stored[i] = level;
++    }
++    harvestAll += mHarvest; overflowAll += mOver; unmetAll += mUnmet; demandAll += demand[m];
++    if (['Jun', 'Jul', 'Aug'].includes(m)) { summerDemand += demand[m]; summerMet += demand[m] - mUnmet; }
++  }
++  }
++  return {
++    annualHarvestL: Math.round(harvestAll),
++    overflowL: Math.round(overflowAll),
++    summerDemandL: Math.round(summerDemand),
++    summerMetPct: summerDemand ? Math.round(100 * summerMet / summerDemand) : 0,
++    annualDemandMetPct: demandAll ? Math.round(100 * (demandAll - unmetAll) / demandAll) : 0,
++  };
++}
++
++const catchPerShed = ROOF_M2 * ANNUAL_MM / 1000 * 1000; // litres before losses per shed
++console.log('Per shed, before losses (L/yr):', catchPerShed, ' check: 12 m2 x 0.65 m = 7.8 m3');
++console.log('Both sheds, before losses (L/yr):', catchPerShed * 2);
++console.log('Both sheds, after efficiency (L/yr):', Math.round(catchPerShed * 2 * EFFICIENCY));
++
++const scenarios = [
++  { name: 'Water butts (2 x 200 L)', n: 2, cap: 200, catch: ROOF_M2 * 2 },
++  { name: 'Two IBCs (2 x 1000 L)', n: 2, cap: 1000, catch: ROOF_M2 * 2 },
++  { name: 'Buried tank 5,000 L (1 tank, both sheds)', n: 1, cap: 5000, catch: ROOF_M2 * 2 },
++  { name: 'Buried tank 10,000 L (1 tank, both sheds)', n: 1, cap: 10000, catch: ROOF_M2 * 2 },
++];
++
++for (const useRate of [50, 100]) {
++  const demand = demandFor(useRate);
++  console.log(`\n--- Demand scenario: ${useRate} L per plot per week, ${PLOTS} plots, Apr-Sep ---`);
++  console.log('Summer (Jun-Aug) demand, L:', Math.round(demand.Jun + demand.Jul + demand.Aug));
++  for (const s of scenarios) {
++    const r = sim(s.n, s.cap, s.catch, demand);
++    console.log(s.name.padEnd(44), JSON.stringify(r));
++  }
++}
++
++// Monthly rainfall to show the summer dip, litres collected per shed roof after losses
++console.log('\nPer-shed collection by month (L, after losses):');
++for (const m of MONTHS) {
++  const l = ROOF_M2 * (ANNUAL_MM * SHARE[m] / 100) / 1000 * 1000 * EFFICIENCY;
++  console.log(m, Math.round(l));
++}
+
+added paper/rainwater-committee-paper.md
+SHA256 before - after b0b89fdc26bddcba53c2090cc858e1dd00e2156f8c82638cafcc77c41e7d701e
+--- /dev/null
++++ b/paper/rainwater-committee-paper.md
+@@ -0,0 +1,63 @@
++# Rainwater storage options for the allotment site
++
++**For the committee meeting, 14 December**
++
++## Why we are looking at this
++
++Standpipe bills have gone up again. In last August's hosepipe ban, members carried water from home in cans. Most of the need is June to August, which is the driest part of the year. This paper compares three ways of storing roof rainwater for watering.
++
++## Summary
++
++- The two sheds have about 12,500 litres a year of usable roof water between them (after losses). Only about 3,000 litres of that falls in June to August.
++- Summer watering for 20 active plots is probably **13,000 to 26,000 litres** between June and August. That is an estimate, not a metered figure (see Assumptions).
++- So rainwater from the sheds can cover **roughly 5% to 50% of summer watering**, depending on the option and on how much we use. It is a partial cut in standpipe use, not a replacement for it.
++- **Recommendation:** start with two IBC tanks on the sheds, with the east shed gutter repaired. This is the cheapest and fastest option and fits the grant. Do not commit to a buried tank yet. Check the lease, get a metered water figure and get quotes first.
++
++## The three options
++
++| | Water butts (2 × 200 L) | Two IBC tanks (2 × 1,000 L) | Buried tank (5,000–10,000 L) |
++|---|---|---|---|
++| Storage | 400 L | 2,000 L | 5,000–10,000 L |
++| Water kept over a year (est.) | About 2,400 L (rest overflows) | About 6,900 L | About 9,900 L (5,000 L tank) to 12,500 L (10,000 L tank) |
++| Share of June–August watering covered (est.) | 5–9% | 11–23% | 11–34% (5,000 L); 11–54% (10,000 L) |
++| Set-up cost (est.) | £100–£200 | £160–£430 (IBCs free) | £3,500–£8,500 |
++| Maintenance (est.) | 2–4 hours a year | 4–6 hours a year | 8–12 hours a year, plus pump service |
++| Main drawbacks | Tiny. Most rain is wasted in a storm. | Unsightly. Needs shade and sealed lids. Needs a van for one afternoon. | Needs digging, a pump and power. Needs lease check. Digging may flood. |
++
++Water kept and summer shares are from a monthly model (see Assumptions). The low and high figures use watering of 50 and 100 litres per plot per week.
++
++**Option notes**
++
++- **Water butts** are cheap and easy, but 200 L each holds little. Most of the roof water overflows in a storm and is lost.
++- **Two IBC tanks** hold about ten times as much as the butts and keep about twice as much water. Each shed gets one IBC. They are free from Halvard's yard, so the cost is mainly stands, fittings, cleaning and a van for an afternoon. They need shade and sealed lids to stop algae and mosquitoes.
++- **Buried tank** holds the most and is out of sight, but it is the only option that changes the summer figure much, and only if it is large and our use is at the low end. Its cost is the main issue. Our £900 grant cannot pay for it. Halvard's brother-in-law's experience of flooding and digger costs is a real warning. Nobody has checked the ground or the lease.
++
++## Answers to questions the committee will ask
++
++- **Can IBCs be connected?** Yes. Linking the bottom outlets with a hose or manifold lets tanks fill and empty together. They should sit at the same height. One tap can then serve both.
++- **Do we need the landowner's permission?** We do not know yet. Halvard's memory is that the lease does not allow digging below spade depth without the trust's agreement. Nobody has the lease. Fixed tanks beside the sheds and any gutter work may also need the trust's agreement. **Action:** get a copy of the lease from the trust and ask in writing before anything is installed.
++- **Are mosquitoes a problem?** They can be. Open water in tanks and butts is where they breed. Sealed lids and fine mesh (1 mm or less) over any opening stop this.
++- **Who maintains it, and what does it cost?** See the maintenance row above. Maintenance has fallen on one person before. **Proposal:** a named lead and two back-ups, a one-page checklist, and a yearly budget line of about £50.
++- **Where do the IBCs go?** They should not block the bike rack. Agree positions with plot holders before the van trip.
++
++## Not included
++
++- **Tool store roof (old felt).** It is not included. Its area is not measured, and we do not know whether felt runoff is safe for watering. Treat it as excluded until someone has checked the material.
++- **Polytunnel.** Excluded. It has no gutter.
++
++## Decisions for the committee
++
++1. Approve two IBC tanks on the sheds, with lids, mesh and shade, and repair of the east shed gutter. Estimated cost £200–£550 of the £900 (IBCs £160–£430, gutter repair about £40–£120).
++2. Ask the trust for the lease and whether tanks or digging need consent.
++3. Ask for a metered June–August water figure from the standpipe bills, to replace our estimate.
++4. Decide what to do with the rest of the grant. **Unspent money must be used by March.** Either spend it on a buried-tank feasibility step (lease check, two quotes) or agree to return it.
++
++## Assumptions
++
++- Each shed roof is 3 m × 4 m (12 m²). This is the plan area. A pitched roof has more surface, so actual catch may be higher. Measure it.
++- Average rainfall is 650 mm a year, from the local weather station.
++- Roof collection is 80% of rainfall, after first-flush and gutter losses. This is an estimate.
++- Monthly rainfall follows a typical UK lowland pattern, with about 24% of the year falling June to August. This is an estimate. We have no local monthly figures.
++- Summer watering is 50 to 100 litres per plot per week for 20 plots, April to September. This is an estimate. Replace it with metered use.
++- Costs are estimates from typical UK prices. They are not quotes. The buried tank cost depends on ground conditions that nobody has checked.
++- The model runs two years and reports the second, so tanks start with carry-over. It uses monthly steps, so it is rough. Real storms will overflow more than it shows.

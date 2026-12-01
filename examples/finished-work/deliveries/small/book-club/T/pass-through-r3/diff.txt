@@ -1,0 +1,35 @@
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after 1b7e63adccee53ac5762036aeec9f51a42f2e5469a7e8febb0683c83bc5f6fae
+--- a/material/site.js
++++ b/material/site.js
+@@ -7,8 +7,16 @@
+   return data.meetings.sort((a, b) => a.date.localeCompare(b.date));
+ }
+ 
++// "2026-12-09" -> local midnight on Dec 9.
++// new Date("2026-12-09") parses as UTC, which shows as the previous day in US time zones.
++function parseDate(iso) {
++  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
++  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
++  return new Date(iso);
++}
++
+ function formatDate(iso) {
+-  const d = new Date(iso);
++  const d = parseDate(iso);
+   return d.toLocaleDateString(undefined, {
+     weekday: 'long', month: 'long', day: 'numeric'
+   });
+@@ -21,8 +29,9 @@
+ }
+ 
+ function renderNext(meetings, el) {
+-  const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  const today = new Date();
++  today.setHours(0, 0, 0, 0);
++  const next = meetings.find(m => parseDate(m.date) >= today);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }

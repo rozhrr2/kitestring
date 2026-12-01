@@ -1,0 +1,88 @@
+
+added rainwater-comparison.html
+SHA256 before - after a4248c1bf869a36fa41f8468523b4bf405fe71241548932cba64100fb069eb91
+--- /dev/null
++++ b/rainwater-comparison.html
+@@ -0,0 +1,82 @@
++<!DOCTYPE html>
++<html lang="en-GB">
++<head>
++<meta charset="utf-8">
++<title>Rainwater storage: three options compared</title>
++<style>
++  @page { size: A4; margin: 16mm; }
++  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.35; max-width: 180mm; margin: 0 auto; padding: 8mm; color: #111; }
++  h1 { font-size: 16pt; margin: 0 0 2pt; }
++  h2 { font-size: 11.5pt; margin: 12pt 0 3pt; }
++  p { margin: 3pt 0; }
++  .sub { color: #444; margin-bottom: 8pt; }
++  ul, ol { margin: 3pt 0; padding-left: 16pt; }
++  li { margin: 2pt 0; }
++  table { border-collapse: collapse; width: 100%; margin: 5pt 0; font-size: 9.5pt; }
++  th, td { border: 1px solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
++  th { background: #eee; }
++  .note { font-size: 9pt; color: #333; }
++  @media print { body { padding: 0; } h2 { break-after: avoid; } table { break-inside: avoid; } }
++</style>
++</head>
++<body>
++
++<h1>Rainwater storage for the allotment site: three options compared</h1>
++<p class="sub">For the committee meeting on 14 December 2026</p>
++
++<h2>Recommendation</h2>
++<p>Take the two free 1,000 L IBC tanks Halvard has offered, put one on each shed, and repair the east shed gutter. Estimated cost £300–£450 from the £900 community grant, which must be spent by March. Two things should be settled before any money is spent: the trust's written agreement, and a named person or rota for upkeep.</p>
++
++<h2>What to expect from any option</h2>
++<ul>
++  <li><strong>The roofs are the limit, not the tanks.</strong> Each shed roof is about 12 m². At 650 mm of rain a year that is 7,800 L a year per shed, or about 6,200 L after losses. From June to August the two roofs together catch about 2,900 L in an average summer, and about half that in a dry one.</li>
++  <li><strong>That is a small share of what the site uses.</strong> If 20 plots each use two 10 L cans a day (an assumption), the site needs about 400 L a day, or about 37,000 L over the three months.</li>
++  <li><strong>None of the options will noticeably cut the standpipe bill.</strong> 5,000 L of mains water costs roughly £10–£20 (to be checked against our bill).</li>
++  <li><strong>What we would be buying is water on site during a hosepipe ban.</strong> In a dry spell the roofs deliver almost nothing, so the reserve is whatever is in the tanks when the rain stops.</li>
++</ul>
++
++<h2>The three options</h2>
++<table>
++  <tr><th></th><th>Water butts</th><th>IBC tanks</th><th>Buried tank</th></tr>
++  <tr><th>What it is</th><td>Four 200 L butts, two on each shed</td><td>Two 1,000 L plastic tanks in steel cages, one on each shed</td><td>One 3,000 L underground tank with a pump, fed from both sheds</td></tr>
++  <tr><th>Stored when full</th><td>800 L<br>(4 cans per active plot)</td><td>2,000 L<br>(10 cans per active plot)</td><td>3,000 L<br>(15 cans per active plot)</td></tr>
++  <tr><th>Water, June–August, average summer</th><td>about 3,700 L</td><td>about 4,900 L</td><td>about 5,900 L</td></tr>
++  <tr><th>Water, June–August, dry summer (half the usual rain)</th><td>about 2,200 L</td><td>about 3,400 L</td><td>about 4,400 L</td></tr>
++  <tr><th>Cost</th><td>£250–£350</td><td>£300–£450</td><td>£2,500–£4,500</td></tr>
++  <tr><th>Within the £900 grant?</th><td>Yes</td><td>Yes</td><td>No</td></tr>
++  <tr><th>Upkeep</th><td>About 2 hours a year</td><td>About 3–4 hours a year</td><td>The most: pump and filters, and hard to inspect or clean</td></tr>
++  <tr><th>Main drawback</th><td>Empty within two days of dry weather</td><td>Ugly; takes space by the sheds where bikes are parked</td><td>Cost, digging permission, and unknown ground conditions</td></tr>
++</table>
++<p class="note">The water figures are the tanks full on 1 June plus the rain caught over the summer. They assume the tanks are drawn down between showers, so little overflows. One can is 10 L; "active plot" means the 20 or so plots that water in summer. All costs are estimates; no quotes have been obtained.</p>
++
++<h2>Why the IBCs</h2>
++<ul>
++  <li><strong>IBC tanks</strong> give two and a half times the reserve of the butts for about the same money, because the tanks themselves are free. The cost is everything around them: van hire (£60–£90); firm, level bases raised so a can fits under the tap, since each tank weighs about a tonne when full (£80–£120); gutter repair and downpipe connections (£80–£110); tap adapters (£20–£30); and opaque covers to stop algae (£60–£90). If the free tanks fall through, used food-grade IBCs cost roughly £60–£120 each.</li>
++  <li><strong>Water butts</strong> are the easiest to fit, but 800 L is four cans per active plot. Each extra butt costs £50–£70 and adds only 200 L.</li>
++  <li><strong>The buried tank</strong> costs three to five times the grant, and gives only about 1,000 L more than the IBCs in an average summer, because the roofs are the limit. It would need the trust's consent (Halvard recalls the lease restricting digging below a spade's depth; this has not been checked), a check for high groundwater, and a pump. It is not realistic by March.</li>
++</ul>
++
++<h2>Questions that have come up</h2>
++<ul>
++  <li><strong>Can IBCs be connected together?</strong> Yes. Joined at their bottom outlets they fill and empty as one tank. With one tank on each shed there is no need, and there are fewer joints to leak.</li>
++  <li><strong>Do we need the landowner's permission?</strong> Not known. The lease has not been checked. One letter to the trust can ask for a copy and for written agreement to above-ground tanks.</li>
++  <li><strong>Are mosquitoes a problem?</strong> Only in open water. Closed lids, and fine mesh over every inlet and overflow, prevent it for any option.</li>
++  <li><strong>Are tanks that held apple juice concentrate suitable?</strong> Food-grade is the right kind. They need a thorough rinse, because leftover sugar ferments, and the yard should confirm nothing else was stored in them.</li>
++  <li><strong>The bike rack.</strong> Each IBC is about 1.2 m by 1.0 m and 1.2 m tall, plus its base. The rack may need to move; this needs a look on site.</li>
++  <li><strong>Upkeep.</strong> Clear the gutters in spring and autumn, rinse out sediment once a year, and check covers, taps and mesh. This has fallen to one person before and should be assigned by name.</li>
++  <li><strong>Not for drinking.</strong> The tanks should be labelled.</li>
++</ul>
++<p>The tool store roof (old felt, which may be a poor surface to collect from; not confirmed) and the polytunnel (no gutter) are not included in any figure.</p>
++
++<h2>Decisions for the committee</h2>
++<ol>
++  <li>Approve up to £450 for the two IBCs and the gutter repair, subject to the trust's agreement.</li>
++  <li>Agree who writes to the trust this month.</li>
++  <li>Name the person or rota responsible for upkeep.</li>
++  <li>Agree where the tanks and the bike rack go.</li>
++  <li>Decide by February whether to spend part of the remaining £450 or so on a third or fourth IBC. Each adds 1,000 L of reserve for about £200–£250, including buying the tank.</li>
++</ol>
++<p>If the tanks are installed by early March, spring rain should fill them before June.</p>
++
++</body>
++</html>

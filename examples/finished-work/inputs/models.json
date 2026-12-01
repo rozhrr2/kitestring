@@ -1,0 +1,22 @@
+{
+  "workers": {
+    "strong": {
+      "model": "claude-fable-5-2",
+      "effort": "high"
+    },
+    "small": {
+      "model": "claude-haiku-5-5",
+      "effort": null
+    }
+  },
+  "judges": {
+    "opus": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "astra": {
+      "model": "gpt-6.2-astra",
+      "effort": "ultra"
+    }
+  }
+}

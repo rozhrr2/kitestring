@@ -1,0 +1,3 @@
+prompt engineer this for me: i need a proper comparison of rainwater storage options for our allotment before the committee meets on the 14th. water butts on the sheds, a couple of IBC tanks, or a buried tank. my notes are in material/rainwater-notes.md and halvard's email is material/halvard-email.txt. halvard thinks it's obvious but i want it looked at properly, with rough costs and how much water we'd actually get, something i can show the committee in a page or two
+
+No prompt is needed: you are the one doing the work. Produce the committee comparison.

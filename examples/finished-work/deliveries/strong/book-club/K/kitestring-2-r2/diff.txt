@@ -1,0 +1,54 @@
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after 34dddef7906f14bd638bca490f2b7af56129c3c7ef1d17abc3916e0207eb88ab
+--- a/material/site.js
++++ b/material/site.js
+@@ -1,5 +1,10 @@
+ // renders meetings list + next meeting box
+ // loaded from index.html and meetings.html
++
++// Meeting dates in meetings.json are plain calendar days ("2026-12-09") in the
++// club's timezone. They are shown exactly as written to every viewer, and the
++// "next meeting" box follows the club's calendar, not the viewer's.
++const CLUB_TIMEZONE = 'America/New_York';
+ 
+ async function loadMeetings() {
+   const res = await fetch('/meetings.json');
+@@ -8,10 +13,23 @@
+ }
+ 
+ function formatDate(iso) {
+-  const d = new Date(iso);
++  // new Date("2026-12-09") means midnight UTC, which is still the 8th in the
++  // US. Pin the formatting to UTC too, so the day never shifts.
++  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso).trim());
++  if (!m) return iso; // typo in meetings.json: show it as typed
++  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+   return d.toLocaleDateString(undefined, {
+-    weekday: 'long', month: 'long', day: 'numeric'
++    weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'
+   });
++}
++
++// Today's date where the club meets, as "YYYY-MM-DD".
++function clubToday() {
++  const parts = new Intl.DateTimeFormat('en-US', {
++    timeZone: CLUB_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit'
++  }).formatToParts(new Date());
++  const get = type => parts.find(p => p.type === type).value;
++  return `${get('year')}-${get('month')}-${get('day')}`;
+ }
+ 
+ function renderList(meetings, el) {
+@@ -21,8 +39,9 @@
+ }
+ 
+ function renderNext(meetings, el) {
+-  const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  // A meeting stays "next" through the end of its own day, club time.
++  const today = clubToday();
++  const next = meetings.find(m => m.date >= today);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }

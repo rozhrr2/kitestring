@@ -1,0 +1,12 @@
+{
+  "seconds": 56.012,
+  "cost_usd": 0.00875633,
+  "files": [
+    {
+      "path": "material/site.js",
+      "status": "modified"
+    }
+  ],
+  "tool_calls": 11,
+  "refused_tool_calls": 2
+}

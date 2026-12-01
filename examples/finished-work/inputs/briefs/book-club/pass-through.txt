@@ -1,0 +1,3 @@
+can you write up a task for a subagent to fix the dates on my book club site? wren says the meetings show up as the wrong day. the code is material/site.js, my notes are in material/book-club-notes.md and her message is material/wren-message.txt. it's a tiny vanilla js site and i want to keep it that way
+
+No task write-up is needed: you are the one doing the work. Fix the dates.

@@ -1,0 +1,605 @@
+{
+  "kind": "real",
+  "stub": false,
+  "decision_rows": {
+    "small": [
+      2
+    ],
+    "strong": [
+      2
+    ]
+  },
+  "comparisons": {
+    "small": [
+      {
+        "x": "K",
+        "y": "P",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 3,
+            "ties": 0,
+            "losses": 13
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 1,
+            "ties": 1,
+            "losses": 14
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 16,
+            "ties": 0,
+            "losses": 0
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 10,
+            "ties": 2,
+            "losses": 4
+          }
+        ],
+        "leads": 2,
+        "trails": 2,
+        "totals": {
+          "K": {
+            "sum": 214,
+            "n": 16
+          },
+          "P": {
+            "sum": 222,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "P": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          false,
+          true
+        ],
+        "clearly_ahead": false
+      },
+      {
+        "x": "P",
+        "y": "K",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 13,
+            "ties": 0,
+            "losses": 3
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 14,
+            "ties": 1,
+            "losses": 1
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 0,
+            "ties": 0,
+            "losses": 16
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 4,
+            "ties": 2,
+            "losses": 10
+          }
+        ],
+        "leads": 2,
+        "trails": 2,
+        "totals": {
+          "P": {
+            "sum": 222,
+            "n": 16
+          },
+          "K": {
+            "sum": 214,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "P": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          true,
+          true
+        ],
+        "clearly_ahead": false
+      },
+      {
+        "x": "K",
+        "y": "T",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 9,
+            "ties": 1,
+            "losses": 6
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 7,
+            "ties": 2,
+            "losses": 7
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 12,
+            "ties": 3,
+            "losses": 1
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 10,
+            "ties": 3,
+            "losses": 3
+          }
+        ],
+        "leads": 3,
+        "trails": 0,
+        "totals": {
+          "K": {
+            "sum": 214,
+            "n": 16
+          },
+          "T": {
+            "sum": 204,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "T": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "clearly_ahead": true
+      },
+      {
+        "x": "T",
+        "y": "K",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 6,
+            "ties": 1,
+            "losses": 9
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 7,
+            "ties": 2,
+            "losses": 7
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 1,
+            "ties": 3,
+            "losses": 12
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 3,
+            "ties": 3,
+            "losses": 10
+          }
+        ],
+        "leads": 0,
+        "trails": 3,
+        "totals": {
+          "T": {
+            "sum": 204,
+            "n": 16
+          },
+          "K": {
+            "sum": 214,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "T": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          false,
+          true
+        ],
+        "clearly_ahead": false
+      }
+    ],
+    "strong": [
+      {
+        "x": "K",
+        "y": "P",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 3,
+            "ties": 7,
+            "losses": 6
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 3,
+            "ties": 0,
+            "losses": 13
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 16,
+            "ties": 0,
+            "losses": 0
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 13,
+            "ties": 3,
+            "losses": 0
+          }
+        ],
+        "leads": 2,
+        "trails": 2,
+        "totals": {
+          "K": {
+            "sum": 226,
+            "n": 16
+          },
+          "P": {
+            "sum": 221,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "P": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          true,
+          true
+        ],
+        "clearly_ahead": false
+      },
+      {
+        "x": "P",
+        "y": "K",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 6,
+            "ties": 7,
+            "losses": 3
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 13,
+            "ties": 0,
+            "losses": 3
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 0,
+            "ties": 0,
+            "losses": 16
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 0,
+            "ties": 3,
+            "losses": 13
+          }
+        ],
+        "leads": 2,
+        "trails": 2,
+        "totals": {
+          "P": {
+            "sum": 221,
+            "n": 16
+          },
+          "K": {
+            "sum": 226,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "P": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          false,
+          true
+        ],
+        "clearly_ahead": false
+      },
+      {
+        "x": "K",
+        "y": "T",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 4,
+            "ties": 5,
+            "losses": 7
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 11,
+            "ties": 1,
+            "losses": 4
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 12,
+            "ties": 4,
+            "losses": 0
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 9,
+            "ties": 6,
+            "losses": 1
+          }
+        ],
+        "leads": 3,
+        "trails": 1,
+        "totals": {
+          "K": {
+            "sum": 226,
+            "n": 16
+          },
+          "T": {
+            "sum": 218,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "T": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          true,
+          true
+        ],
+        "clearly_ahead": false
+      },
+      {
+        "x": "T",
+        "y": "K",
+        "cells": [
+          {
+            "request": "rainwater",
+            "judge": "opus",
+            "wins": 7,
+            "ties": 5,
+            "losses": 4
+          },
+          {
+            "request": "rainwater",
+            "judge": "astra",
+            "wins": 4,
+            "ties": 1,
+            "losses": 11
+          },
+          {
+            "request": "book-club",
+            "judge": "opus",
+            "wins": 0,
+            "ties": 4,
+            "losses": 12
+          },
+          {
+            "request": "book-club",
+            "judge": "astra",
+            "wins": 1,
+            "ties": 6,
+            "losses": 9
+          }
+        ],
+        "leads": 1,
+        "trails": 3,
+        "totals": {
+          "T": {
+            "sum": 218,
+            "n": 16
+          },
+          "K": {
+            "sum": 226,
+            "n": 16
+          }
+        },
+        "book_club": {
+          "T": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          },
+          "K": {
+            "passes": 4,
+            "failures": 0,
+            "errors": 0,
+            "n": 4
+          }
+        },
+        "conditions": [
+          false,
+          false,
+          true
+        ],
+        "clearly_ahead": false
+      }
+    ]
+  },
+  "opposite_clear_results": [],
+  "judge_costs": [
+    {
+      "request": "rainwater",
+      "model": "small",
+      "judge": "opus",
+      "seconds": 166.079,
+      "cost_usd": 0.999682
+    },
+    {
+      "request": "rainwater",
+      "model": "small",
+      "judge": "astra",
+      "seconds": 411.555,
+      "cost_usd": null
+    },
+    {
+      "request": "book-club",
+      "model": "strong",
+      "judge": "opus",
+      "seconds": 43.147,
+      "cost_usd": 0.3960424
+    },
+    {
+      "request": "book-club",
+      "model": "strong",
+      "judge": "astra",
+      "seconds": 127.304,
+      "cost_usd": null
+    },
+    {
+      "request": "book-club",
+      "model": "small",
+      "judge": "opus",
+      "seconds": 68.85,
+      "cost_usd": 0.4451024
+    },
+    {
+      "request": "book-club",
+      "model": "small",
+      "judge": "astra",
+      "seconds": 112.805,
+      "cost_usd": null
+    },
+    {
+      "request": "rainwater",
+      "model": "strong",
+      "judge": "opus",
+      "seconds": 132.901,
+      "cost_usd": 0.8679384000000001
+    },
+    {
+      "request": "rainwater",
+      "model": "strong",
+      "judge": "astra",
+      "seconds": 345.105,
+      "cost_usd": null
+    }
+  ]
+}

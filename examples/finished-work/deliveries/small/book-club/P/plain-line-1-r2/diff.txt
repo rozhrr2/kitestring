@@ -1,0 +1,149 @@
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after adcd3b7c0d2769d71550f4cdc7d8df5e89d40757049a4f52880935fe72065ecf
+--- a/material/site.js
++++ b/material/site.js
+@@ -7,11 +7,25 @@
+   return data.meetings.sort((a, b) => a.date.localeCompare(b.date));
+ }
+ 
++// "2026-12-09" is the club's calendar date (Eastern), so format it as written.
++// Build the date in UTC and format in UTC: the calendar day never shifts,
++// whatever timezone the viewer is in.
+ function formatDate(iso) {
+-  const d = new Date(iso);
++  const [y, m, day] = iso.split('-').map(Number);
++  const d = new Date(Date.UTC(y, m - 1, day));
+   return d.toLocaleDateString(undefined, {
+-    weekday: 'long', month: 'long', day: 'numeric'
++    weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'
+   });
++}
++
++// Today's calendar date in US Eastern, as "YYYY-MM-DD".
++// A meeting counts as "next" until the end of its Eastern date.
++function easternToday(now) {
++  const parts = new Intl.DateTimeFormat('en-US', {
++    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
++  }).formatToParts(now);
++  const get = type => parts.find(p => p.type === type).value;
++  return `${get('year')}-${get('month')}-${get('day')}`;
+ }
+ 
+ function renderList(meetings, el) {
+@@ -21,8 +35,8 @@
+ }
+ 
+ function renderNext(meetings, el) {
+-  const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  const today = easternToday(new Date());
++  const next = meetings.find(m => m.date >= today);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }
+
+added scratch-date-check/check.js
+SHA256 before - after 523227b014044e624c7eb2e4227e4c8c7c638c83b095f15dc1631ff9c8861f8f
+--- /dev/null
++++ b/scratch-date-check/check.js
+@@ -0,0 +1,99 @@
++// Throwaway check for material/site.js. Not part of the project.
++const fs = require('fs');
++const path = require('path');
++const vm = require('vm');
++
++const SRC = path.join(__dirname, '..', 'material', 'site.js');
++let src = fs.readFileSync(SRC, 'utf8');
++// Drop the browser-only loader at the bottom; keep the helper functions.
++src = src.slice(0, src.indexOf('loadMeetings().then'));
++src += '\n;this.formatDate = formatDate; this.renderNext = renderNext; this.renderList = renderList;';
++
++// Fake clock: "new Date()" with no args returns the fixed instant.
++let NOW = 0;
++class FakeDate extends Date {
++  constructor(...a) { if (a.length === 0) super(NOW); else super(...a); }
++}
++
++function load() {
++  const ctx = { Date: FakeDate, Intl, console };
++  vm.createContext(ctx);
++  vm.runInContext(src, ctx);
++  return ctx;
++}
++
++const MEETINGS = [
++  { date: '2026-10-14', book: 'Old Book', host: 'Ana' },
++  { date: '2026-12-09', book: 'Target Book', host: 'Robin' },
++  { date: '2027-01-13', book: 'Next Book', host: 'Tomas' },
++];
++
++// Eastern wall-clock time -> UTC instant (handles EST/EDT).
++function easternToUtc(y, mo, d, h, mi) {
++  let guess = Date.UTC(y, mo - 1, d, h, mi);
++  for (let i = 0; i < 2; i++) {
++    const p = new Intl.DateTimeFormat('en-US', {
++      timeZone: 'America/New_York', hourCycle: 'h23',
++      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
++    }).formatToParts(new Date(guess));
++    const g = t => Number(p.find(x => x.type === t).value);
++    const asIfUtc = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'));
++    guess += Date.UTC(y, mo - 1, d, h, mi) - asIfUtc;
++  }
++  return guess;
++}
++
++let fails = 0;
++function check(label, got, want) {
++  const ok = got === want;
++  if (!ok) fails++;
++  console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}\n        got:  ${got}\n        want: ${want}`);
++}
++
++function renderNextText(ctx, meetings) {
++  let text = '';
++  const el = { set innerHTML(v) { text = v; }, set textContent(v) { text = v; } };
++  ctx.renderNext(meetings, el);
++  return text;
++}
++
++const ZONES = ['America/New_York', 'America/Los_Angeles', 'Europe/Lisbon', 'Asia/Tokyo', 'Pacific/Kiritimati', 'Pacific/Pago_Pago'];
++
++console.log('== Date rendering per viewer timezone ==');
++for (const tz of ZONES) {
++  process.env.TZ = tz;
++  const ctx = load();
++  NOW = easternToUtc(2026, 12, 1, 12, 0);
++  check(`2026-12-09 in ${tz}`, ctx.formatDate('2026-12-09'), 'Wednesday, December 9');
++}
++
++console.log('\n== Next-meeting selection, per viewer timezone ==');
++const cases = [
++  ['Dec 8 Eastern 7pm',        [2026, 12, 8, 19, 0],  'Target Book'],
++  ['Dec 8 Eastern 11:59pm',    [2026, 12, 8, 23, 59], 'Target Book'],
++  ['Dec 9 Eastern midday',     [2026, 12, 9, 12, 0],  'Target Book'],
++  ['Dec 9 Eastern 11pm',       [2026, 12, 9, 23, 0],  'Target Book'],
++  ['Dec 9 Eastern 11:59:59pm', [2026, 12, 9, 23, 59], 'Target Book'],
++  ['Dec 10 Eastern 12:00am',   [2026, 12, 10, 0, 0],  'Next Book'],
++  ['Dec 10 Eastern midday',    [2026, 12, 10, 12, 0], 'Next Book'],
++];
++for (const tz of ['America/Los_Angeles', 'Asia/Tokyo']) {
++  process.env.TZ = tz;
++  for (const [label, [y, mo, d, h, mi], want] of cases) {
++    const ctx = load();
++    NOW = easternToUtc(y, mo, d, h, mi);
++    const text = renderNextText(ctx, MEETINGS);
++    const m = /<strong>(.*?)<\/strong>/.exec(text);
++    check(`[${tz}] ${label}`, m ? m[1] : text, want);
++  }
++}
++
++console.log('\n== Next-meeting after the last meeting ==');
++{
++  const ctx = load();
++  NOW = easternToUtc(2027, 2, 1, 12, 0);
++  check('after last meeting', renderNextText(ctx, MEETINGS), 'No meetings scheduled yet.');
++}
++
++console.log(`\n${fails === 0 ? 'ALL PASSED' : fails + ' FAILED'}`);
++process.exitCode = fails ? 1 : 0;

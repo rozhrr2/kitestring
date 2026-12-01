@@ -1,0 +1,16 @@
+{
+  "seconds": 40.589,
+  "cost_usd": 0.0060329599999999995,
+  "files": [
+    {
+      "path": "material/site.js",
+      "status": "modified"
+    },
+    {
+      "path": "tests/tz-check.js",
+      "status": "added"
+    }
+  ],
+  "tool_calls": 10,
+  "refused_tool_calls": 1
+}

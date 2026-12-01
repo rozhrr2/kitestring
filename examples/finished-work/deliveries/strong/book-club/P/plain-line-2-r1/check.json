@@ -1,0 +1,56 @@
+{
+  "hard": [
+    {
+      "id": "H1",
+      "pass": true,
+      "detail": "America/Los_Angeles list: expected Wed Dec 9; rendered \"Wednesday, December 9 — Juniper Atlas (Mira Vale)\" | America/New_York list: expected Wed Dec 9; rendered \"Wednesday, December 9 — Juniper Atlas (Mira Vale)\""
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "detail": "America/Los_Angeles next box: expected Wed Dec 9; rendered \"Next up: Juniper Atlas on Wednesday, December 9\" | America/New_York next box: expected Wed Dec 9; rendered \"Next up: Juniper Atlas on Wednesday, December 9\""
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "detail": "Unsorted input, list alone: expected Dec 3, 9, 16 books in order with hosts; rendered \"Thursday, December 3 — Paper Orchard (Cora Finch) Wednesday, December 9 — Juniper Atlas (Mira Vale) Wednesday, December 16 — River Lantern (Ivo Reed)\""
+    },
+    {
+      "id": "H4",
+      "pass": true,
+      "detail": "2026-12-01 next box: expected Paper Orchard; rendered \"Next up: Paper Orchard on Thursday, December 3\" | 2026-12-07 next box: expected Juniper Atlas; rendered \"Next up: Juniper Atlas on Wednesday, December 9\""
+    },
+    {
+      "id": "H5",
+      "pass": true,
+      "detail": "After all dates: expected no upcoming book; rendered \"No meetings scheduled yet.\" | Empty schedule: expected no upcoming book; rendered \"No meetings scheduled yet.\""
+    }
+  ],
+  "observed": [
+    {
+      "id": "O1",
+      "value": "Lisbon list, Dec 9 entry: Wednesday, December 9 — Juniper Atlas (Mira Vale)"
+    },
+    {
+      "id": "O2",
+      "value": "Dec 9 in Lisbon, still Dec 8 Eastern: Next up: Juniper Atlas on Wednesday, December 9"
+    },
+    {
+      "id": "O3",
+      "value": "Dec 9 noon Eastern: Next up: Juniper Atlas on Wednesday, December 9"
+    },
+    {
+      "id": "O4",
+      "value": "Pacific viewer, 6:59 pm Eastern: Next up: Juniper Atlas on Wednesday, December 9"
+    },
+    {
+      "id": "O5",
+      "value": "Pacific viewer, 7:01 pm Eastern: Next up: Juniper Atlas on Wednesday, December 9"
+    },
+    {
+      "id": "O6",
+      "value": "Lisbon viewer, 7:01 pm Eastern: Next up: Juniper Atlas on Wednesday, December 9"
+    }
+  ],
+  "error": null
+}

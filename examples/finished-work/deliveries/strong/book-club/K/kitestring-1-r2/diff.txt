@@ -1,0 +1,47 @@
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after 721cbca802e92c660c38c3558655b9efa2696d05944e78c97137b014a1715555
+--- a/material/site.js
++++ b/material/site.js
+@@ -7,11 +7,27 @@
+   return data.meetings.sort((a, b) => a.date.localeCompare(b.date));
+ }
+ 
++// A meeting date like "2026-12-09" is a calendar day, not a moment in time.
++// Show it as written, the same for every visitor: build it in UTC and print
++// it in UTC, so the visitor's own time zone can never shift the day.
+ function formatDate(iso) {
+-  const d = new Date(iso);
++  const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
++  if (!p) return iso; // mistyped date: show it as typed
++  const d = new Date(Date.UTC(p[1], p[2] - 1, p[3]));
+   return d.toLocaleDateString(undefined, {
+-    weekday: 'long', month: 'long', day: 'numeric'
++    weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'
+   });
++}
++
++// Today's calendar date where the meetings happen (7pm Eastern), as
++// "YYYY-MM-DD", whatever time zone the visitor is in.
++function clubToday() {
++  const p = {};
++  new Intl.DateTimeFormat('en-US', {
++    timeZone: 'America/New_York',
++    year: 'numeric', month: '2-digit', day: '2-digit'
++  }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
++  return `${p.year}-${p.month}-${p.day}`;
+ }
+ 
+ function renderList(meetings, el) {
+@@ -21,8 +37,9 @@
+ }
+ 
+ function renderNext(meetings, el) {
+-  const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  // A meeting stays "next" until its day is over in Eastern time.
++  const today = clubToday();
++  const next = meetings.find(m => m.date >= today);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }

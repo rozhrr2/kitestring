@@ -2,14 +2,14 @@
 
 **This page is for you if** you doubt it. It says what was tested, what came out, and where the check is thin. The weak points get as much room as the strong ones.
 
-**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On three newer invented requests, Kitestring against the plain line, both Kitestring replies ranked above both plain-line replies in all six judgments, the plain case included. On an invented demo, both judges put a Kitestring reply first and a reply with no rules file last. The Kitestring replies also slipped, and the newest run found a fault in the kit. The samples are small: two chats per wording, one writer model. A separate test of follow-up questions found that two plain questions did better than longer, engineered ones ([section 5](#5-ask-once-more-plain-follow-up-questions)).
+**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On three newer invented requests, Kitestring against the plain line, both Kitestring replies ranked above both plain-line replies in all six judgments, the plain case included. On an invented demo, both judges put a Kitestring reply first and a reply with no rules file last. The Kitestring replies also slipped, and the newest run found a fault in the kit. The samples are small: two chats per wording, one writer model. A separate test of follow-up questions found that two plain questions did better than longer, engineered ones ([section 5](#5-ask-once-more-plain-follow-up-questions)). When workers did the job from the briefs, the finished work came out about equal: the Kitestring brief led on a code fix, the plain-line brief on a research comparison ([section 6](#6-finished-work)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/proof-dark.svg">
   <img alt="Rank chart: on one real request with eight replies, both blind judges ranked the two Kitestring replies first and second, ahead of an earlier longer rule, a shorter four-sentence rule and a plain instruction." src="../assets/proof-light.svg" width="100%">
 </picture>
 
-## Five checks at a glance
+## Six checks at a glance
 
 | Check | What was run | What came out |
 | --- | --- | --- |
@@ -18,6 +18,7 @@
 | [3. The public demo](#3-the-public-demo) | 3 setups × 2 fresh chats = 6 replies | Both judges put a Kitestring reply 1st and a no-rules reply last. The gap is smaller. |
 | [4. Three invented requests](#4-three-invented-requests) | 3 requests × 2 wordings × 2 fresh chats = 12 replies | In all 6 judgments, both Kitestring replies ranked above both plain-line replies. Some Kitestring replies slipped, and the run found a fault in the kit. |
 | [5. Ask once more](#5-ask-once-more-plain-follow-up-questions) | 8 invented tasks; two plain follow-up questions against four longer texts; 208 score lines | No longer text beat the plain questions. A revised route question tied on the cleaner check. |
+| [6. Finished work](#6-finished-work) | 2 requests; the published briefs and the owner's own words, done by 56 worker chats on two models; 112 score lines | About equal by the rule written beforehand. The Kitestring brief led on the code fix, the plain-line brief on the research comparison, for both judges and both worker models. |
 
 Two words are used for scoring, each from 1 to 5:
 
@@ -261,7 +262,7 @@ Full judgments: book club ([Astra](../examples/book-club-date-bug/judges/gpt-6.2
 - Kitestring was compared with the plain line only.
 - The judges are models. One shares a vendor with the writer and judged without knowing the rule. The other knew the rule's text.
 - The people and models who made the rule ran this check too, though the requests were written by a chat that did not know the rule.
-- The check judged the briefs, not the finished work a model would produce from them.
+- The check judged the briefs, not the finished work a model would produce from them. A later test followed the book club and rainwater briefs through to finished work: see [section 6](#6-finished-work).
 - The real check in [section 1](#1-a-real-request) ranked the wording before two small fixes. This check used the published text.
 
 ## 5. Ask once more: plain follow-up questions
@@ -293,6 +294,33 @@ This check is not about the rule. It tested what to ask after a first answer. Th
 
 **Limits of this check.** Eight invented tasks, and the 16 comparisons in a set are 4 tasks, 2 first answers each, 2 judges. One writer model at one effort level. The judges are models with a truth note. `revised-route` and set 2's tasks were written after set 1's results. The first answers rarely needed rescuing. The chats could not change files. Everything was run by the people who made the rule. Every file: [examples/ask-once-more/](../examples/ask-once-more/README.md).
 
+## 6. Finished work
+
+This check follows the briefs through to the work a model hands back. The whole page, with what separated the deliveries and every count: [Finished work](finished-work.md).
+
+**Scenario.** Two of the invented requests from [section 4](#4-three-invented-requests): the book club date bug and the rainwater comparison. Fresh worker chats did the job from four handoffs: a published Kitestring brief, a published plain-line brief, the owner's request passed straight through with one line added ("pass-through"), and, for rainwater only and outside the rule, the Kitestring brief pasted with no files. Two worker models: Claude Fable 5.2 at high effort, which decides the result, and Claude Haiku 5.5 beside it. 56 worker chats, each with five folder-limited tools and no web.
+
+**Judges.** Claude Opus (high effort) and GPT 6.2 Astra (ultra), blind, the second in reverse order and with different labels. They marked each delivery against a marking sheet written before any worker ran, by a GPT 6.2 Astra chat that was not told what was being compared: each check 0 to 2, a ready score from 1 to 5, and a rank. On the book club, a script also ran each worker's code.
+
+**The rule, written before any chat ran.** A cell is one request with one judge, Fable workers only. A handoff leads another in a cell when its deliveries win more of the 16 rank pairs than they lose. Clearly ahead means leading in at least three cells and trailing in none, a higher mean check total, and no fewer passes of the run-the-code check. Pairs below are better / tied / worse for the Kitestring brief.
+
+| Kitestring brief against | Rainwater, Opus | Rainwater, Astra | Book club, Opus | Book club, Astra | Cells led |
+| --- | --- | --- | --- | --- | --- |
+| Plain-line brief | 3 / 7 / 6 | 3 / 0 / 13 | 16 / 0 / 0 | 13 / 3 / 0 | 2 each |
+| Pass-through | 4 / 5 / 7 | 11 / 1 / 4 | 12 / 4 / 0 | 9 / 6 / 1 | Kitestring 3, pass-through 1 |
+
+Mean check totals: Kitestring 14.13 (226/16), plain-line 13.81 (221/16), pass-through 13.63 (218/16). Run-the-code check: 4 of 4 in every handoff.
+
+**How to read it.**
+
+- About equal. No handoff was clearly ahead of another by the rule.
+- The two requests went opposite ways, the same way for both judges and both worker models. On the code fix, reports from Kitestring briefs said the meeting-day cutoff was the worker's own pick, as their briefs asked; the plain-line briefs had stated a cutoff as a requirement, and their reports gave it as fact. On the rainwater comparison, plain-line deliveries checked Halvard's free tanks before calling them fit for vegetables, and costed the whole job, as their briefs asked.
+- The code itself was the same: all 24 fixes, on both models, pass all five hard checks.
+- Pass-through was never ahead of the Kitestring brief by the rule, and was the fastest: on Fable, a mean of 80 seconds per chat, against 152 for Kitestring and 208 for plain-line.
+- On Haiku workers, the Kitestring brief was clearly ahead of pass-through and about equal with the plain-line brief.
+
+**Limits of this check.** Two invented requests, one going each way, so the kind of task cannot be separated from the request. Four deliveries per handoff and cell, and the two judges mark the same deliveries. The briefs are the eight already published, written by Claude Fable 5.2, which was also the strong worker; Claude Opus judged; no human judged. The GPT 6.2 Astra judge and the marking-sheet author ran with the maintainer's own rules file, which contains the rule's text; the Opus judge ran clean. No web, so every price is an estimate. Everything was run by the people who made the rule. Every file: [examples/finished-work/](../examples/finished-work/README.md).
+
 ## Where the evidence is thin
 
 **About the size and the setting**
@@ -315,9 +343,13 @@ This check is not about the rule. It tested what to ask after a first answer. Th
 
 - The newest run found a fault: on Windows, writer chats can read the PC's user name off the path of their temporary folder, and some replies used it as the person's name. The published copies have the name and the folder replaced. See [section 4](#4-three-invented-requests).
 
-**About what nobody measured**
+**About the finished work**
 
-- The check judged the briefs. It did not compare the finished work a model produced from them.
+- Sections 1 to 4 judged briefs only. [Section 6](#6-finished-work) followed eight published briefs through to finished work, on two invented requests: about equal by the rule written beforehand, with one request going each way. Two requests are too few to say which kind of task favours which brief.
+- The finished work of the real request, the demo and the plant sale was not compared.
+- In that test, Claude Fable 5.2 wrote the briefs and was also the strong worker, and one judge and the marking-sheet author had the rule's text loaded.
+
+**About what nobody measured**
 - The effect on other jobs your agent does, such as editing code, was not tested. The rule is written for the moments your agent writes a prompt for another model.
 - The cost in time or tokens of having the rule loaded was not measured.
 

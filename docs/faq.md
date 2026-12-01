@@ -33,7 +33,7 @@ Unknown beyond what was tested. The writers tested were Claude Fable 5.2 and, on
 It could be. The judges are models, one from the same vendor as the writer. The people and models who wrote the rule also ran the check. And the two scores come from the goal the rule was built for. The [Evidence](evidence.md) page lists these in plain view.
 
 **Does a better brief mean a better result?**
-Not shown. The check judged the briefs, not the finished work a model produced from them.
+Not shown, and not ruled out. The earlier checks judged the briefs only. A later test gave eight published briefs to worker chats on two invented requests, and two blind judges marked the finished work. By the rule written beforehand it came out about equal: the Kitestring brief led on a code fix, the plain-line brief on a research comparison, for both judges and both worker models. Two requests is a small base. See [Finished work](finished-work.md).
 
 ## What does it cost?
 

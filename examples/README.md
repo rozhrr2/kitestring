@@ -25,6 +25,16 @@ A separate test, not of the rule: what to ask after a first answer. Two plain fo
 
 The result and its limits: [Ask once more](../docs/ask-once-more.md).
 
+## Finished work: the follow-through test
+
+A test of what comes back, not of the brief. Workers did the book club and rainwater jobs from the published briefs and from the owner's own words, and two blind judges marked the finished work.
+
+| Folder | What it tests | Deliveries scored | Result in a line |
+| --- | --- | --- | --- |
+| [Finished work](finished-work/README.md) | the published Kitestring and plain-line briefs, and the request passed straight through, as handoffs to worker chats | 56 deliveries, 112 score lines | About equal by the rule written beforehand: Kitestring briefs led on the code fix, plain-line briefs on the rainwater comparison. |
+
+The result and its limits: [Finished work](../docs/finished-work.md).
+
 ## How the three new requests came to be
 
 The plant shop came first, with an extra setup added by hand; [its page](plant-shop-newsletter/README.md) says how. The other three were made later, the way a visitor would make them.

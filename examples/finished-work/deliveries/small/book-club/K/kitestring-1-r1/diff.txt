@@ -1,0 +1,93 @@
+
+modified material/site.js
+SHA256 before 695e640b9d745f4e543e33ed5cf157bbe3df7e512f070c5d52deccb0008d46ef after 5da09aaefae45bcae81a97623c7e2634d63021016e5fb6dfb02a176bc9aa6e3a
+--- a/material/site.js
++++ b/material/site.js
+@@ -7,11 +7,23 @@
+   return data.meetings.sort((a, b) => a.date.localeCompare(b.date));
+ }
+ 
++// Meeting dates are calendar dates ("2026-12-09"), not instants. Build the
++// date in UTC and format it in UTC so every viewer sees the day as written.
+ function formatDate(iso) {
+-  const d = new Date(iso);
+-  return d.toLocaleDateString(undefined, {
+-    weekday: 'long', month: 'long', day: 'numeric'
++  const [y, m, d] = iso.split('-').map(Number);
++  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined, {
++    weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'
+   });
++}
++
++// Today's calendar date in US Eastern time (where the meetings are held),
++// as "YYYY-MM-DD", so it compares directly with meeting dates.
++function todayEastern(now) {
++  const parts = new Intl.DateTimeFormat('en-US', {
++    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
++  }).formatToParts(now);
++  const get = t => parts.find(p => p.type === t).value;
++  return `${get('year')}-${get('month')}-${get('day')}`;
+ }
+ 
+ function renderList(meetings, el) {
+@@ -21,8 +33,9 @@
+ }
+ 
+ function renderNext(meetings, el) {
+-  const now = new Date();
+-  const next = meetings.find(m => new Date(m.date) >= now);
++  // A meeting is "next" through its whole day (Eastern) and drops off the next day.
++  const today = todayEastern(new Date());
++  const next = meetings.find(m => m.date >= today);
+   if (!next) { el.textContent = 'No meetings scheduled yet.'; return; }
+   el.innerHTML = `Next up: <strong>${next.book}</strong> on ${formatDate(next.date)}`;
+ }
+
+added tests/tz-check.js
+SHA256 before - after 96297728ee9c7c66873739ae47868b6f700c263b43a7d22f108b2fab378e9fbf
+--- /dev/null
++++ b/tests/tz-check.js
+@@ -0,0 +1,43 @@
++// Usage: node tests/tz-check.js <path-to-site.js>
++// Loads the real site.js functions (with stubbed fetch/document) and runs them
++// under several time zones by assigning process.env.TZ at runtime.
++const fs = require('fs');
++
++const file = process.argv[2];
++const src = fs.readFileSync(file, 'utf8');
++const meetings = [
++  { date: '2026-12-02', book: 'A', host: 'x' },
++  { date: '2026-12-09', book: 'B', host: 'y' },
++  { date: '2026-12-16', book: 'C', host: 'z' },
++];
++
++const RealDate = Date;
++let fixedNow = null;
++global.Date = class extends RealDate {
++  constructor(...a) { if (a.length === 0 && fixedNow !== null) super(fixedNow); else super(...a); }
++  static now() { return fixedNow !== null ? fixedNow : RealDate.now(); }
++};
++
++const stubDocument = { getElementById: () => null };
++const stubFetch = async () => ({ json: async () => ({ meetings }) });
++const api = new Function('fetch', 'document', src + '\n;return { formatDate, renderNext, renderList };')(stubFetch, stubDocument);
++
++const tzs = ['America/Los_Angeles', 'America/New_York', 'Europe/Lisbon', 'Asia/Tokyo', 'UTC'];
++const nows = [
++  ['real clock', null],
++  ['Tue 8 Dec 12:00 ET', '2026-12-08T12:00:00-05:00'],
++  ['Wed 9 Dec 12:00 ET', '2026-12-09T12:00:00-05:00'],
++  ['Wed 9 Dec 23:30 ET', '2026-12-09T23:30:00-05:00'],
++];
++for (const tz of tzs) {
++  process.env.TZ = tz;
++  console.log(`\n== TZ=${tz}`);
++  console.log('  formatDate:', meetings.map(m => api.formatDate(m.date)).join(' | '));
++  for (const [label, iso] of nows) {
++    fixedNow = iso ? new RealDate(iso).getTime() : null;
++    const el = { innerHTML: '', textContent: '' };
++    api.renderNext(meetings, el);
++    console.log(`  next @ ${label}: ${el.innerHTML || el.textContent}`);
++  }
++  fixedNow = null;
++}
