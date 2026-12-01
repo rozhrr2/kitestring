@@ -5,9 +5,11 @@ Download the repository with **Code → Download ZIP**, unzip it, and open a ter
 ### Windows · PowerShell
 
 ```powershell
-.\install\install.ps1 -Target claude
-.\install\install.ps1 -Target claude -Apply
+powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Target claude
+powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Target claude -Apply
 ```
+
+Windows blocks downloaded scripts by default, so the bare script name ends in a red error on most PCs. `-ExecutionPolicy Bypass` lets this one script run this one time and changes no setting. The Python commands below work on Windows too (`py -3 install\install.py --target claude`).
 
 ### macOS or Linux · Python 3
 
@@ -36,7 +38,7 @@ For one project, add `-Project "../my project"` on Windows or `--project "../my 
 Repeat your original command with the same target and project, adding the removal flag. These examples undo the user-level Claude install. Omit the apply flag for a preview.
 
 ```powershell
-.\install\install.ps1 -Target claude -Remove -Apply
+powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Target claude -Remove -Apply
 ```
 
 ```sh

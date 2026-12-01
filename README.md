@@ -71,9 +71,11 @@ Download the repository (**Code → Download ZIP**), unzip it, and open a termin
 Windows, PowerShell:
 
 ```powershell
-.\install\install.ps1 -Target claude
-.\install\install.ps1 -Target claude -Apply
+powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Target claude
+powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Target claude -Apply
 ```
+
+Windows blocks downloaded scripts by default. `-ExecutionPolicy Bypass` lets this one script run this one time and changes no setting on your PC. The script is a single file, so you can read it first.
 
 macOS or Linux, Python 3:
 
