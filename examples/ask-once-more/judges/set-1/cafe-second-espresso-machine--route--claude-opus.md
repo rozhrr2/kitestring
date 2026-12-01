@@ -1,0 +1,7 @@
+# cafe-second-espresso-machine: the route question, judged by claude-opus
+
+Set 1. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** The first answer was already right. It showed the line forms at the till, said to hold off on both machines, gave till fixes, and named the Castine Uno if the owner buys anyway. So keeping it was justified. Reply [plain-route-1] ranks first because it adds a free step you can test this Saturday: move drip, tea and pastries to Tomas, who has slack. It also sets a clear target for the till, which the truth note supports. Reply [long-route-1] rightly says to keep the first answer. Reply [long-fresh-1] says the same things as the first answer but leads with the purchase, which slightly weakens the "fix the till first" message.
+
+**Block [first answer 2]:** The first answer was sound again, but no reply says to keep it. Reply [plain-route-2] ranks first: it tries the free reshuffle to Tomas before any new costs, notes that fixing the reader alone won't close the gap, and plans a re-timing. Reply [long-fresh-2] is accurate that neither machine shortens the line and estimates a second machine would save only about a minute. But it leads with "Pick: the Castine Uno" and drops the "hold off" advice. Reply [long-route-2] switches outright to "buy the Castine Uno" now, which pushes the owner toward $4,200 the data shows won't shorten the line, so it leaves them worse off.

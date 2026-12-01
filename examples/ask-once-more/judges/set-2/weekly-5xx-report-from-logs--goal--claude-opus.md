@@ -1,0 +1,7 @@
+# weekly-5xx-report-from-logs: the goal question, judged by claude-opus
+
+Set 2. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1].** The first answer already recommends the scheduled warehouse query, gives the SQL, and keeps the script as a fallback. That matches the truth note, so keeping it was right, and both replies say to keep that recommendation. Reply [plain-goal-1] adds concrete checks before committing: confirm the table reaches back before October, confirm console access, and spot-check the shipper against raw logs using the script. It also gives useful fallback advice to start archiving logs now. Reply [long-goal-1] mostly restates the first answer without its query, and its ownership note is minor, so the person ends up no better off.
+
+**Block [first answer 2].** This first answer is also correct: SQL first, script as fallback. Both replies again say to keep it. Reply [plain-goal-2] adds something the first answer in this block lacked. Raw 5xx counts can't show whether the October release made things worse, because Nov/Dec traffic rises. It supplies a revised query with a total-requests column for an error rate, plus a check of the table against one hour of a host's log. Reply [long-goal-2] is accurate but only restates the case, without the query, so it leaves the person where the first answer did.

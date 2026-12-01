@@ -1,0 +1,1 @@
+Yes, the goal holds up: the gateway doc confirms `POST /charges` is never idempotent, so the retry was the direct cause of the 41 duplicate charges, and removing one decorator ends that while leaving the lookups, which the doc marks safe to retry, untouched.

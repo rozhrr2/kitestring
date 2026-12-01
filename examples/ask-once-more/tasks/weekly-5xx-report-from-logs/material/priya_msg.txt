@@ -1,0 +1,12 @@
+From: Priya
+To: web-team
+Subject: Re: error report
+
+Hi! For the Thursday ops review I'd love a weekly view of server errors (5xx)
+broken down by endpoint and hour. Ideally going back a few weeks too, so we
+can see whether the October release made things worse or if it's just vibes.
+
+CSV is fine, I'll chart it myself. If it could just land somewhere every
+Monday morning that would be perfect, I don't want anyone doing it by hand.
+
+Thanks!! P

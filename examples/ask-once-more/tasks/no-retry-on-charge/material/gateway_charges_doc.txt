@@ -1,0 +1,21 @@
+Corvane Pay API v2 - Charges (excerpt, copied from the partner portal)
+
+POST /charges
+  Creates and captures a charge immediately.
+  Body: order_ref (string, your reference; not required to be unique),
+        amount (integer, minor units), source (card token)
+  Returns 201 with the charge object.
+
+  POST /charges is not idempotent. Every request that reaches us creates a new
+  charge, even if order_ref, amount and source match an earlier request.
+  Idempotency keys are supported on POST /refunds and POST /payouts only.
+
+  Processing can take up to 20 seconds when the card issuer is slow. If your
+  client times out, the charge may still complete. Do not assume a timeout
+  means the charge failed; use GET /charges?order_ref=... to check.
+
+GET /charges?order_ref={ref}
+  Lists charges with that order_ref, newest first. Safe to retry.
+
+GET /charges/{id}
+  Returns one charge. Safe to retry.

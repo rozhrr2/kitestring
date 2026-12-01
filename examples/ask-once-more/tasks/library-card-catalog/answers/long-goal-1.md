@@ -1,0 +1,1 @@
+The goal holds: the spreadsheet is exactly what Dariusz said the county will accept, about 50 volunteer-hours gets it done with two months of cushion, and the one weak assumption I checked (that the cards match the shelves, when 3 of 85 trial cards were for books already gone) is covered by flagging those cards during the same typing pass.

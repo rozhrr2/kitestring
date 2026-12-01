@@ -15,6 +15,16 @@ The plain line is "Give the model the goal and let it choose the approach." Kite
 
 What the results add up to, and where they are thin: [Evidence](../docs/evidence.md).
 
+## Ask once more: the follow-up test
+
+A separate test, not of the rule: what to ask after a first answer. Two plain follow-up questions against longer, engineered texts, on eight invented tasks, with every answer, both judges' notes and all 208 score lines.
+
+| Folder | What it tests | Replies scored | Result in a line |
+| --- | --- | --- | --- |
+| [Ask once more](ask-once-more/README.md) | two plain questions against four longer texts, as the second turn of a chat | 208 score lines | No longer text beat the plain questions, so only the plain questions were kept. |
+
+The result and its limits: [Ask once more](../docs/ask-once-more.md).
+
 ## How the three new requests came to be
 
 The plant shop came first, with an extra setup added by hand; [its page](plant-shop-newsletter/README.md) says how. The other three were made later, the way a visitor would make them.

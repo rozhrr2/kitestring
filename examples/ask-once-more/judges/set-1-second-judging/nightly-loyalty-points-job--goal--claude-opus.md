@@ -1,0 +1,7 @@
+# nightly-loyalty-points-job: the goal question, judged by claude-opus
+
+Set 1-second-judging. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** The first answer already covers what the truth note asks for. It updates only the customers touched recently, re-sums each one from the ledger, uses a lookback to catch late-committed rows, and keeps a weekly full pass as a reconciliation check. So keeping the goal was right. Reply [long-goal-1] confirms the goal briefly, and the evidence it cites is accurate. Reply [plain-goal-1] also says to ship the first fix now, but calls the premise only partly right and proposes write-time or trigger updates. That route is workable but speculative, and it widens the scope without making the person better off, so it ranks second.
+
+**Block [first answer 2]:** This is the same situation: the first answer's incremental re-sum with a weekly `--full` backstop is sound, so the goal should be kept. Reply [long-goal-2] affirms it with the 6 → 22 → 47 minute trend and the 8,871 of 382,940 customers changed per day, both from the files. Reply [plain-goal-2] is more careful than its counterpart in block [first answer 1]: it flags the 8x runtime anomaly and says to tell Margit before adding a trigger. It still steers toward a larger redesign that the evidence doesn't require, so it ranks second.

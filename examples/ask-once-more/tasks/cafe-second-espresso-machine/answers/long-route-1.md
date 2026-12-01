@@ -1,0 +1,1 @@
+I'd keep it: your goal is a shorter line, your own timings show the wait building at the till rather than the machine, and the answer still gives you the pick you asked for (the Castine Uno) if you buy now.

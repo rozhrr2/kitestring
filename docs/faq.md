@@ -57,6 +57,9 @@ A skill loads only when the agent decides to call it, and in Vercel's evals one 
 **It is installed. How do I know it works?**
 Open a fresh chat and ask for a brief. The [install page](install.md) has a one-minute test. Look for your goal in your own words, your decisions kept, and a list of what the agent added.
 
+**Can I ask for a better way after the answer, too?**
+Yes: send "Is there a better way to the same goal?" or "Is the base premise of this goal correct, efficient and the most optimal?", once, in the same chat. Longer, engineered follow-ups were tested blind against these two plain questions and did not beat them. Read the reply as proposals to check: see [Ask once more](ask-once-more.md).
+
 **Does it change how my agent edits code?**
 Not by design. The rule is about prompts written for other models. Its effect on other jobs was not tested.
 

@@ -1,0 +1,1 @@
+Our nightly loyalty points job (material/nightly_points.py) used to take about 6 minutes and is now up to ~47, which is starting to run into the 3am backup. How do I make it faster? Table sizes and the cron runtimes are in material/db_stats.txt, and material/ledger_rules.md has finance's rules for the ledger table.

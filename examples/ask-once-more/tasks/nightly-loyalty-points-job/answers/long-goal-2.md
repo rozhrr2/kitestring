@@ -1,0 +1,1 @@
+The goal holds: your files show the runtime roughly doubling every six months (6 → 22 → 47 min) while only 8,871 of 382,940 customers change per day, so moving the cron slot would only buy a few months, whereas making the job faster fixes the backup collision for the cost of one index and a ~30-line rewrite.

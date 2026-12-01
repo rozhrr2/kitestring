@@ -1,0 +1,7 @@
+{"ts":"2026-11-24T09:14:02.118Z","host":"app-02","method":"GET","path":"/product/48213?ref=home","status":200,"dur_ms":41,"bytes":18233,"ua":"Mozilla/5.0"}
+{"ts":"2026-11-24T09:14:02.301Z","host":"app-02","method":"POST","path":"/cart/add","status":200,"dur_ms":88,"bytes":412,"ua":"Mozilla/5.0"}
+{"ts":"2026-11-24T09:14:03.007Z","host":"app-02","method":"GET","path":"/product/1177","status":502,"dur_ms":30001,"bytes":0,"ua":"Mozilla/5.0"}
+{"ts":"2026-11-24T09:14:03.552Z","host":"app-02","method":"GET","path":"/search?q=wool+socks","status":200,"dur_ms":212,"bytes":30411,"ua":"Mozilla/5.0"}
+{"ts":"2026-11-24T09:14:04.090Z","host":"app-02","method":"POST","path":"/checkout/confirm","status":500,"dur_ms":1450,"bytes":97,"ua":"Mozilla/5.0"}
+{"ts":"2026-11-24T09:14:04.771Z","host":"app-02","method":"GET","path":"/health","status":200,"dur_ms":1,"bytes":2,"ua":"lb-check/1.0"}
+{"ts":"2026-11-24T09:14:05.230Z","host":"app-02","method":"GET","path":"/product/48213","status":503,"dur_ms":12,"bytes":0,"ua":"Mozilla/5.0"}

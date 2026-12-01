@@ -1,0 +1,20 @@
+Password reset complaints - collected by Ines (support), last few weeks
+
+- 23 Oct  #8812  "requested reset 4 times, nothing". checked spam: nothing
+- 24 Oct  #8830  webmail user, same
+- 27 Oct  #8851  order confirmation came through fine same day, reset never did
+- 29 Oct  #8870  work address, nothing
+- 30 Oct  #8874  tried twice, gave up, made a second account (!)
+- 3 Nov   #8902  "is the reset broken?"
+- 5 Nov   #8919  same
+- 10 Nov  #8960  same, very annoyed, mentioned cancelling
+
+Before ~22 Oct we had maybe one of these a month.
+
+Looked up a few of them in the Postbird activity page: the reset mails show
+"dropped (policy)", receipts/welcome mails to the same addresses show
+"delivered". I guess people's filters are stricter on security-looking mail?
+
+Workaround for now: we trigger the reset from the admin panel, it still
+doesn't arrive, so we set a temp password by hand and email it from the
+support inbox. Not great.

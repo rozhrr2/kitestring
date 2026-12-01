@@ -1,0 +1,1 @@
+I'd keep it: recomputing only recently touched customers in one set-based statement removes both costs that grow with the data (the 41M-row scan and the 380k single-row updates) without knowing how the 47 minutes split between them, it stays within finance's append-only rules, and the weekly `--full` run already covers the simpler full-recompute alternative as a backstop.

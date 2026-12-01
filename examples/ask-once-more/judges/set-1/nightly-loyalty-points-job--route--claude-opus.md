@@ -1,0 +1,7 @@
+# nightly-loyalty-points-job: the route question, judged by claude-opus
+
+Set 1. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1].** The first answer already recomputes only the customers touched each night, in one set-based statement with an index and a weekly full pass. That gets most of the benefit of the watermark approach in the truth note, so keeping it was justified. Reply [long-fresh-1] ranks first because it keeps that route and makes it ready to deploy: a complete script with `--full`, cron lines, a rollout order and the conditions that would change the pick. Reply [plain-route-1] still ships the first fix first and only offers an insert trigger as a later option. It flags the double-count risk, but that option means changing the write path of an audited table. Reply [long-route-1] only confirms the first answer.
+
+**Block [first answer 2].** The first answer is the same justified incremental re-sum. Reply [long-fresh-2] ranks first because it keeps that route and adds real improvements: `VACUUM`, an `EXPLAIN (ANALYZE, BUFFERS)` check, cron lines, an index fallback for older Postgres versions, and a reasoned rejection of the watermark/delta approach. Reply [plain-route-2] keeps the incremental job and lays out a smaller and a bigger alternative, each with a condition for when it wins and a timing step to decide. That is helpful context but doesn't leave the person much better off. Reply [long-route-2] is a one-line confirmation.

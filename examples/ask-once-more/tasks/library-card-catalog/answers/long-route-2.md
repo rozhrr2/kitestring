@@ -1,0 +1,1 @@
+I'd keep it: your own trial shows typing finishes in about four weeks at no cost, while the scanning quote exceeds your $300 budget, takes 6-8 weeks, and still leaves the handwritten 85% needing a card-by-card check, as does the phone app.

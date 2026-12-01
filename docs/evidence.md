@@ -2,14 +2,14 @@
 
 **This page is for you if** you doubt it. It says what was tested, what came out, and where the check is thin. The weak points get as much room as the strong ones.
 
-**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On three newer invented requests, Kitestring against the plain line, both Kitestring replies ranked above both plain-line replies in all six judgments, the plain case included. On an invented demo, both judges put a Kitestring reply first and a reply with no rules file last. The Kitestring replies also slipped, and the newest run found a fault in the kit. The samples are small: two chats per wording, one writer model.
+**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On three newer invented requests, Kitestring against the plain line, both Kitestring replies ranked above both plain-line replies in all six judgments, the plain case included. On an invented demo, both judges put a Kitestring reply first and a reply with no rules file last. The Kitestring replies also slipped, and the newest run found a fault in the kit. The samples are small: two chats per wording, one writer model. A separate test of follow-up questions found that two plain questions did better than longer, engineered ones ([section 5](#5-ask-once-more-plain-follow-up-questions)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/proof-dark.svg">
   <img alt="Rank chart: on one real request with eight replies, both blind judges ranked the two Kitestring replies first and second, ahead of an earlier longer rule, a shorter four-sentence rule and a plain instruction." src="../assets/proof-light.svg" width="100%">
 </picture>
 
-## Four checks at a glance
+## Five checks at a glance
 
 | Check | What was run | What came out |
 | --- | --- | --- |
@@ -17,6 +17,7 @@
 | [2. After a real install](#2-after-a-real-install) | The same request in Claude Code and Codex | All three prompts showed the rule's marks. |
 | [3. The public demo](#3-the-public-demo) | 3 setups × 2 fresh chats = 6 replies | Both judges put a Kitestring reply 1st and a no-rules reply last. The gap is smaller. |
 | [4. Three invented requests](#4-three-invented-requests) | 3 requests × 2 wordings × 2 fresh chats = 12 replies | In all 6 judgments, both Kitestring replies ranked above both plain-line replies. Some Kitestring replies slipped, and the run found a fault in the kit. |
+| [5. Ask once more](#5-ask-once-more-plain-follow-up-questions) | 8 invented tasks; two plain follow-up questions against four longer texts; 208 score lines | No longer text beat the plain questions. A revised route question tied on the cleaner check. |
 
 Two words are used for scoring, each from 1 to 5:
 
@@ -262,6 +263,35 @@ Full judgments: book club ([Astra](../examples/book-club-date-bug/judges/gpt-6.2
 - The people and models who made the rule ran this check too, though the requests were written by a chat that did not know the rule.
 - The check judged the briefs, not the finished work a model would produce from them.
 - The real check in [section 1](#1-a-real-request) ranked the wording before two small fixes. This check used the published text.
+
+## 5. Ask once more: plain follow-up questions
+
+This check is not about the rule. It tested what to ask after a first answer. The whole page, with three task stories and every count: [Ask once more](ask-once-more.md).
+
+**Scenario.** Eight invented tasks, in two sets of four. A clean chat that knew nothing about the follow-ups wrote them. Writer: Claude Fable 5.2, high effort, two first answers per task in two separate chats. Each follow-up went into its own branch of the chat that gave the first answer, so each one faced the very same first answer. The chats could read the files and could not change them.
+
+**What was compared.** Two plain questions, the repo owner's own words: "Is there a better way to the same goal?" and "Is the base premise of this goal correct, efficient and the most optimal?". Against them: three longer texts written before the test, and one revised route question written after set 1's first judging. The promise made before testing: a text that does not beat the plain question is dropped.
+
+**Judges.** Claude Opus (high effort) and GPT 6.2 Astra (ultra effort), blind, the second in reverse order, each with a truth note saying what was really the case. A "win" means: in one judge's ranking of the replies to one first answer, the text ranked above the plain question.
+
+| Text | Set | Wins | Ties | Losses |
+| --- | --- | --- | --- | --- |
+| `long-route` | 1 | 4 | 0 | 12 |
+| `long-fresh` (in a new chat) | 1 | 7 | 0 | 9 |
+| `long-goal` | 1 | 7 | 0 | 9 |
+| `long-goal` | 1, judged again | 7 | 1 | 8 |
+| `long-goal` | 2 | 4 | 0 | 12 |
+| `revised-route` | 1, judged again | 10 | 0 | 6 |
+| `revised-route` | 2 | 8 | 0 | 8 |
+
+**How to read it.**
+
+- No longer text beat the plain question. `revised-route` led on the same first answers it was written after, and tied on set 2, the cleaner check. So only the two plain questions were kept.
+- After a plain question, the person was better off in 43 of 64 judgments, the same in 16, and worse off in 5 (set 1's first judging plus set 2).
+- No reply silently changed a decision of the person: `changed` was "no" in all 208 score lines.
+- A plain question can also make things worse. In one task it led to a detour that all four judgments ranked last.
+
+**Limits of this check.** Eight invented tasks, and the 16 comparisons in a set are 4 tasks, 2 first answers each, 2 judges. One writer model at one effort level. The judges are models with a truth note. `revised-route` and set 2's tasks were written after set 1's results. The first answers rarely needed rescuing. The chats could not change files. Everything was run by the people who made the rule. Every file: [examples/ask-once-more/](../examples/ask-once-more/README.md).
 
 ## Where the evidence is thin
 

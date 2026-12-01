@@ -1,0 +1,1 @@
+I want to take the automatic retry off the charge() call in material/payments_client.py. Only that one, the lookups can keep retrying. Can you write the change? The incident writeup is material/incident_2026-10-19.md and the relevant part of the gateway docs is material/gateway_charges_doc.txt.

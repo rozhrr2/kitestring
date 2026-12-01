@@ -1,0 +1,1 @@
+I'd keep it: your own trial shows typing is about 50 volunteer-hours at no cost and finishes two months early, while every scanning route either exceeds the $300 budget or still needs a volunteer to check each handwritten card against the original.

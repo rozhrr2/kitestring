@@ -1,0 +1,1 @@
+Weekend mornings at my café the line gets really long, people have started complaining and a few just walk out, so I'm going to add a second espresso machine. Can you help me pick between the two options in material/machine_quotes.txt? I timed last Saturday's rush in material/saturday_rush.csv, and our barista Tomas sent me material/tomas_msg.txt, if those help.

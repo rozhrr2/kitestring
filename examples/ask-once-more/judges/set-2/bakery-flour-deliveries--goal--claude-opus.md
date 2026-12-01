@@ -1,0 +1,7 @@
+# bakery-flour-deliveries: the goal question, judged by claude-opus
+
+Set 2. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** The first answer already did what the person needed. It gave the Tue/Fri split (6 and 4), the costs, and the cheaper pallet option at about 949 a month, with checks for fit, access and mice. Neither reply adds much beyond that. [long-goal-1] ranks first because it adds the 20-sacks-every-two-weeks and 10-on-Monday options. It also keeps the 6+4 Tue/Fri plan as the fallback and lists which of the person's decisions would change, including the agreement with Marta. [plain-goal-1] makes the same recommendation and ranks the options clearly, but it leaves out the requested per-day split. Its fallback of 20 sacks every two weeks still needs the back room, which may be the very thing that rules out the pallet.
+
+**Block [first answer 2]:** Again the first answer already covered the split, the costs and the pallet with most of the right checks. [plain-goal-2] ranks first. It adds the mice check, which the first answer missed, and a cheap middle route: 10 on Monday plus a second drop only in busy weeks. It also keeps Tue/Fri 4+6 as a stated fallback. [long-goal-2] is reasonable and rightly asks whether Marta had another reason for two drops. But it says two drops help "because they get you past the 10-sack front rack", which is muddled since they order only 9. It also leaves out the mice check and doesn't come down firmly on one option.

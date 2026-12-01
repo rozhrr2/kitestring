@@ -1,0 +1,1 @@
+I'd keep it: it removes both costs (the nightly scan of all 41M ledger rows and the 383k one-at-a-time updates) while every balance is still a full re-sum from the ledger, whereas the simpler alternatives either keep scanning a table that grows every day or switch to running deltas that can drift from the ledger finance treats as the truth.

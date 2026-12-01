@@ -1,0 +1,7 @@
+# password-reset-resend-button: the route question, judged by claude-opus
+
+Set 2. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** The first answer had already found the cause and suggested fixing the sender, while still providing the button code. So keeping the button as the goal wasn't justified, and both replies' clearer advice to fix delivery first and hold the button counts as an improvement. Each is offered as a recommendation, not a silent override. [plain-route-1] ranks first because it is more complete. It waits for the drop reason to be confirmed before reverting, states the cost of the revert, and names SPF/DKIM/DMARC plus test sends. It also flags the security risk of support emailing temporary passwords. [revised-route-1] makes the same case but is vaguer about how to fix the new domain.
+
+**Block [first answer 2]:** Both replies again move from "ship the button, but check the sender" to "fix delivery first, the button is optional," and both leave the decision with the person. [plain-route-2] ranks first for the most actionable plan: SPF/DKIM/DMARC with test sends, an alert on dropped mail, and cleanup. The cleanup forces anyone given a temporary password through a proper reset and looks for duplicate accounts. [revised-route-2] is close behind. It makes a good cost argument (one line versus a new table and migration) and raises the suppression list as another possible cause. Its domain-fix step is less complete.

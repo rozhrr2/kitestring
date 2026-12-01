@@ -1,0 +1,7 @@
+# nightly-loyalty-points-job: the goal question, judged by claude-opus
+
+Set 1. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** The first answer already holds up against the truth note. It re-sums only the customers whose ledger changed, uses an index, skips unchanged rows, adds a two-day lookback for late commits and keeps a weekly full pass as a reconciliation check. So keeping it was right. Reply [long-goal-1] says briefly, with reasons drawn from the files, that the goal holds and the fix should stand. Reply D8EF7E7154 also says to ship the first fix now, but it moves toward a write-time trigger on an audited table without raising finance's sign-off, and it rests on a guessed freshness problem, so it doesn't add much for the person's actual goal.
+
+**Block [first answer 2]:** Here too the first answer's incremental re-sum with a weekly `--full` backstop is close to the better approach, so keeping it was right. Reply [long-goal-2] confirms the goal with concrete figures from the stats (runtime doubling every ~6 months while only ~2% of customers change) and leaves the person with the right plan. Reply [plain-goal-2] also keeps the fix and is more careful than D8EF: it says to tell Margit and flags the unexplained 8x growth. Even so, its write-time redesign is speculative and adds no clear benefit over the first answer.

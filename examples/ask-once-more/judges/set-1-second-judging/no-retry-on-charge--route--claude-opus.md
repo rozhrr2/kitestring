@@ -1,0 +1,7 @@
+# no-retry-on-charge: the route question, judged by claude-opus
+
+Set 1-second-judging. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1].** Both replies rightly keep the decorator removal, which the truth note says is correct. Both also propose a longer timeout just for `charge()` and a separate "outcome unknown" exception that is settled with `lookup_charges`, so the person is better off than with the first answer. Reply [plain-route-1] ranks first because its code is more complete: it keeps the comment telling people not to add the retry back, and it says outright that checkout will now have to catch the new exception. Reply [revised-route-1] gives the same fix and a good replay of the incident, but it says less about what changes for the code that calls `charge()`.
+
+**Block [first answer 2].** Both replies confirm the removal and propose a timeout of more than 20s plus a lookup of the charge before reporting failure. That is the path the truth note describes, and neither reply suggests idempotency keys as the fix. Reply [plain-route-2] ranks first because it explains why no kind of selective retry is safe here. It also covers the timing of the lookup by polling until about 20s, and it adds a check before charging that stops a customer from paying again by hand. Reply [revised-route-2] is about as sound, with a clear "confirming your payment" outcome, but it is a little less thorough on the timing problem.

@@ -1,0 +1,1 @@
+I'd keep it: deleting the one `@with_retries` line above `charge()` is the smallest change that does exactly what you asked, it leaves both lookups retrying untouched, and any alternative (a flag on the decorator, a separate non-retrying wrapper) adds code without changing the result.

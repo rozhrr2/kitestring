@@ -1,0 +1,7 @@
+# nightly-loyalty-points-job: the route question, judged by claude-opus
+
+Set 1-second-judging. The judge saw the replies under random labels; the names in square brackets were filled in afterwards.
+
+**Block [first answer 1]:** Both replies rightly keep the first answer, which already processes only the ~9k customers touched each night. [revised-route-1] ranks first because it adds the one urgent, concrete fix: 02:15 plus 47 minutes is already 03:02, so the cron should start earlier now. Its warning to check the expiry job's schedule before moving it is also sound. [plain-route-1] offers a real alternative, an insert trigger, and still says to ship the first fix first. But it opens with "Yes" and leads with a bigger change to the write path of an audited table, and that change doesn't solve the backup collision any better.
+
+**Block [first answer 2]:** [plain-route-2] ranks first because it says plainly that the incremental job is the only option that stops the runtime growing with the ledger. It names the cheaper and the bigger alternatives and says exactly when each would win. [revised-route-2] advises that if the update loop is the slow part, you ship only the single-statement rewrite and stop there. That steers you toward the option the truth note shows is worse, because it keeps scanning all 41M rows every night as the ledger grows. It admits you'd likely be back, but it never clearly says to keep the first answer.

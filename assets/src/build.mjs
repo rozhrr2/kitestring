@@ -695,7 +695,151 @@ function roadmap(t) {
   };
 }
 
-// 10. The mark (square)
+// A row of unit squares, one per judgment or comparison, drawn left to right in the order given.
+// parts: [{ n, fill, stroke }]. Returns svg and the x after the last square.
+function units(x, y, parts, step, size) {
+  let s = '';
+  let i = 0;
+  for (const p of parts) {
+    for (let k = 0; k < p.n; k++, i++) {
+      const xx = x + i * step;
+      s += p.stroke
+        ? `<rect x="${r(xx + 1.5)}" y="${r(y + 1.5)}" width="${r(size - 3)}" height="${r(size - 3)}" rx="4" fill="none" stroke="${p.stroke}" stroke-width="3"/>`
+        : `<rect x="${r(xx)}" y="${r(y)}" width="${r(size)}" height="${r(size)}" rx="4" fill="${p.fill}"/>`;
+    }
+  }
+  return { svg: s, end: x + i * step };
+}
+
+// 10. Ask once more: the two questions and where the person stood after them
+function askOnceMore(t) {
+  const W = 1000;
+  let b = header(t, 'Ask once more', 'After the first answer, send one of these two questions, once, in the same chat.');
+  // the flow
+  const ny = 140, nw = 270, nh = 70;
+  const nodes = [{ x: 40, label: 'Your request' }, { x: 365, label: 'The first answer' }, { x: 690, label: 'One question, once' }];
+  nodes.forEach((n, i) => {
+    b += card(n.x, ny, nw, nh, t, i === 2 ? { stroke: t.back, sw: 2, fill: t.backSoft } : {});
+    b += T(n.x + nw / 2, ny + 44, n.label, { size: TYPE.body, weight: 700, fill: i === 2 ? t.back : t.ink, anchor: 'middle' });
+  });
+  for (const [x1, x2] of [[310, 365], [635, 690]]) {
+    b += `<path d="M${x1 + 8} ${ny + nh / 2} H${x2 - 12}" stroke="${t.muted}" stroke-width="4" stroke-linecap="round"/>` + arrowHead(x2 - 4, ny + nh / 2, 0, t.muted, 13);
+  }
+  // the two questions
+  const qy = ny + nh + 36, qw = 450;
+  const qs = [
+    { x: 40, tag: 'THE ROUTE QUESTION', text: '“Is there a better way to the same goal?”', about: 'Asks about the way there.', c: t.free, soft: t.freeSoft },
+    { x: 510, tag: 'THE GOAL QUESTION', text: '“Is the base premise of this goal correct, efficient and the most optimal?”', about: 'Asks about the goal itself.', c: t.held, soft: t.heldSoft },
+  ];
+  const paras = qs.map((q) => P(q.x + 24, qy + 92, q.text, qw - 48, { size: TYPE.body, weight: 600, fill: t.ink, lh: 33 }));
+  const qh = 92 + Math.max(...paras.map((p) => p.h)) + 56;
+  qs.forEach((q, i) => {
+    b += card(q.x, qy, qw, qh, t, { stroke: q.c, sw: 2 });
+    b += pill(q.x + 24, qy + 22, q.tag, q.c, q.soft, { ls: 1 }).svg;
+    b += paras[i].svg;
+    b += T(q.x + 24, qy + qh - 24, q.about, { size: TYPE.small, fill: t.muted });
+  });
+  b += `<rect x="${W / 2 - 26}" y="${qy + qh / 2 - 22}" width="52" height="44" rx="22" fill="${t.panel}" stroke="${t.line}" stroke-width="1.5"/>`;
+  b += T(W / 2, qy + qh / 2 + 8, 'or', { size: TYPE.small, weight: 700, fill: t.muted, anchor: 'middle' });
+  // the result, one square per judgment, drawn to scale
+  let y = qy + qh + 64;
+  b += T(40, y, 'Where the person stood after the plain question', { size: TYPE.h, weight: 700, fill: t.ink });
+  y += 36;
+  b += P(40, y, 'Each square is one judgment: 32 per question, two model judges, all eight tasks.', W - 80, { size: TYPE.small, fill: t.muted }).svg;
+  y += 34;
+  const step = (W - 80) / 32, size = step - 4;
+  const rows = [
+    { name: 'The route question', c: t.free, better: 23, same: 7, worse: 2 },
+    { name: 'The goal question', c: t.held, better: 20, same: 9, worse: 3 },
+  ];
+  rows.forEach((row) => {
+    y += 30;
+    b += T(40, y, row.name, { size: TYPE.small, weight: 700, fill: row.c });
+    b += T(W - 40, y, `${row.better} better off · ${row.same} same · ${row.worse} worse off`, { size: TYPE.small, fill: t.ink, anchor: 'end' });
+    y += 14;
+    b += units(40, y, [{ n: row.better, fill: t.ok }, { n: row.same, fill: t.faint }, { n: row.worse, fill: t.no }], step, size).svg;
+    y += size + 14;
+  });
+  // legend
+  y += 20;
+  let lx = 40;
+  for (const [label, fill] of [['better off (use 4 or 5)', t.ok], ['no better, no worse (3)', t.faint], ['worse off (1 or 2)', t.no]]) {
+    b += `<rect x="${lx}" y="${y - 17}" width="20" height="20" rx="4" fill="${fill}"/>` + T(lx + 30, y, label, { size: TYPE.small - 2, fill: t.muted });
+    lx += 30 + textW(label, TYPE.small - 2) + 34;
+  }
+  // the caution
+  y += 32;
+  const note = P(64, y + 44, 'Read the reply as proposals to check, not as a verdict. A plain question can also make things worse.', W - 140, { size: TYPE.small, fill: t.ink });
+  const nhh = 44 + note.h + 26;
+  b += card(40, y, W - 80, nhh, t, { dash: '6 6', stroke: t.back }) + note.svg;
+  const H = Math.round(y + nhh + 30);
+  return {
+    w: W, h: H, body: b,
+    title: 'Ask once more',
+    desc: 'Flow: your request, then the first answer, then one question, once, in the same chat. The route question: “Is there a better way to the same goal?” It asks about the way there. Or the goal question: “Is the base premise of this goal correct, efficient and the most optimal?” It asks about the goal itself. Where the person stood after the plain question, 32 judgments per question by two model judges over eight tasks: the route question, 23 better off, 7 same, 2 worse off; the goal question, 20 better off, 9 same, 3 worse off. Read the reply as proposals to check, not as a verdict; a plain question can also make things worse.',
+  };
+}
+
+// 11. Ask once more: the longer texts against the plain questions
+function askOnceMoreResult(t) {
+  const W = 1000;
+  let b = header(t, 'The longer texts did not beat the plain questions', 'Each square is one comparison: in one judge’s ranking of the replies to one first answer, did the text rank above the plain question, or below it?');
+  let y = 170;
+  // legend
+  let lx = 40;
+  const legend = [['text ranked higher', { fill: t.back }], ['tie', { stroke: t.faint }], ['plain question ranked higher', { fill: t.free }]];
+  for (const [label, p] of legend) {
+    b += units(lx, y - 18, [{ n: 1, ...p }], 0, 22).svg + T(lx + 32, y, label, { size: TYPE.small - 2, fill: t.muted });
+    lx += 32 + textW(label, TYPE.small - 2) + 34;
+  }
+  y += 22;
+  const x0 = 318, step = 33, size = 27;
+  const groups = [
+    {
+      tag: 'WRITTEN BEFORE THE TEST · DROPPED', rows: [
+        ['long-route', 'set 1', 4, 0, 12],
+        ['long-fresh', 'set 1', 7, 0, 9],
+        ['long-goal', 'set 1', 7, 0, 9],
+        ['long-goal', 'set 1, judged again', 7, 1, 8],
+        ['long-goal', 'set 2', 4, 0, 12],
+      ],
+    },
+    {
+      tag: 'WRITTEN AFTER SET 1’S FIRST JUDGING · NOT ADOPTED', rows: [
+        ['revised-route', 'set 1, judged again', 10, 0, 6],
+        ['revised-route', 'set 2, the cleaner check', 8, 0, 8],
+      ],
+    },
+  ];
+  groups.forEach((g) => {
+    y += 40;
+    b += T(40, y, g.tag, { size: TYPE.tag, weight: 700, fill: t.muted, ls: 1 });
+    y += 14;
+    g.rows.forEach(([name, set, win, tie, loss]) => {
+      const rh = 70;
+      b += card(40, y, W - 80, rh - 10, t);
+      b += T(60, y + 28, name, { size: TYPE.small - 1, weight: 700, fill: t.ink, mono: true });
+      b += T(60, y + 50, set, { size: TYPE.tag - 1, fill: t.muted });
+      b += units(x0, y + (rh - 10 - size) / 2, [{ n: win, fill: t.back }, { n: tie, stroke: t.faint }, { n: loss, fill: t.free }], step, size).svg;
+      b += T(W - 56, y + 38, `${win} to ${loss}`, { size: TYPE.small, weight: 700, fill: t.ink, anchor: 'end' });
+      y += rh;
+    });
+  });
+  // the reading of it, and the limits
+  y += 30;
+  const f1 = P(40, y, 'The numbers read: text ranked higher, to plain question ranked higher. 16 comparisons per row: 4 tasks × 2 first answers × 2 judges. They are not 16 independent tasks.', W - 80, { size: TYPE.small - 2, fill: t.muted, lh: 28 });
+  const f2 = P(40, y + f1.h + 40, 'revised-route was written after seeing set 1’s first judging, and its set 1 row uses the same first answers. On set 2 it tied.', W - 80, { size: TYPE.small - 2, fill: t.muted, lh: 28 });
+  const f3 = P(40, y + f1.h + 40 + f2.h + 40, 'Writer: Claude Fable 5.2, high effort. Judges: Claude Opus and GPT 6.2 Astra, blind, with a truth note for each task.', W - 80, { size: TYPE.small - 2, fill: t.muted, lh: 28 });
+  b += f1.svg + f2.svg + f3.svg;
+  const H = Math.round(y + f1.h + 40 + f2.h + 40 + f3.h + 30);
+  return {
+    w: W, h: H, body: b,
+    title: 'The longer texts did not beat the plain questions',
+    desc: 'Unit chart. Each row has 16 squares, one per comparison: in one judge’s ranking of the replies to one first answer, did the text rank above the plain question (text ranked higher), tie, or below it (plain question ranked higher)? Written before the test, dropped: long-route, set 1, 4 to 12; long-fresh, set 1, 7 to 9; long-goal, set 1, 7 to 9; long-goal, set 1 judged again, 7 to 8 with 1 tie; long-goal, set 2, 4 to 12. Written after set 1’s first judging, not adopted: revised-route, set 1 judged again, 10 to 6; revised-route, set 2, the cleaner check, 8 to 8. The numbers read: text ranked higher, to plain question ranked higher. 16 comparisons per row are 4 tasks times 2 first answers times 2 judges, not 16 independent tasks. Writer: Claude Fable 5.2, high effort. Judges: Claude Opus and GPT 6.2 Astra, blind, with a truth note for each task.',
+  };
+}
+
+// 12. The mark (square)
 function mark(t) {
   const S = 512;
   let b = `<rect width="${S}" height="${S}" fill="url(#sky)"/>`;
@@ -715,7 +859,7 @@ function mark(t) {
   };
 }
 
-// 11. Social preview (1280 x 640, solid background, one version)
+// 13. Social preview (1280 x 640, solid background, one version)
 function social() {
   const t = { ...THEMES.dark, panel: '#0f2236', sky1: '#143352', sky2: '#0f2236', ground: '#132b22', groundLine: '#1d3d30' };
   const W = 1280, H = 640;
@@ -740,7 +884,7 @@ function social() {
 }
 
 // ---------------------------------------------------------------- build
-const PICTURES = { hero, difference, 'how-it-works': howItWorks, 'round-trip': roundTrip, 'five-lines': fiveLines, proof, 'why-always-loaded': whyLoaded, map, roadmap, mark };
+const PICTURES = { hero, difference, 'how-it-works': howItWorks, 'round-trip': roundTrip, 'five-lines': fiveLines, proof, 'why-always-loaded': whyLoaded, map, roadmap, 'ask-once-more': askOnceMore, 'ask-once-more-result': askOnceMoreResult, mark };
 
 mkdirSync(OUT, { recursive: true });
 const written = [];

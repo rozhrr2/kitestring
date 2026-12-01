@@ -1,0 +1,1 @@
+Our tomatoes at the community garden keep wilting every summer, so the committee voted last week to put in drip irrigation before spring planting. Can you draw up a layout and a parts list for all six beds running off the tap on the shed? Rough map with sizes is material/plot_map.txt and Ewa's notes from this season are in material/season_notes.md.

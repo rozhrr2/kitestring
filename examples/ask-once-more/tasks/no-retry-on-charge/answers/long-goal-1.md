@@ -1,0 +1,1 @@
+The goal holds: the incident writeup attributes every duplicate charge to `with_retries` resending `charge()` after a timeout, and the gateway docs confirm `POST /charges` is not idempotent and has no idempotency keys, so removing that one decorator is the only available fix for the automatic duplicates and costs a one-line change.

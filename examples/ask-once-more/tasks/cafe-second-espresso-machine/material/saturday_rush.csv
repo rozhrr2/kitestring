@@ -1,0 +1,22 @@
+# sat 14 nov, timed on my phone from the end of the counter. missed a few. 3 people gave up and left the line (not in here)
+cust,joined_line,paid,drink_handed,order,notes
+1,08:31,08:33,08:35,flat white,
+2,08:32,08:35,08:36,drip + croissant,
+3,08:32,08:36,08:38,2 lattes,
+4,08:34,08:38,08:39,cappuccino,
+5,08:35,08:40,08:40,drip,
+6,08:35,08:41,08:43,latte + muffin (warmed),
+7,08:37,08:43,08:44,espresso,
+8,08:38,08:45,08:47,flat white + scone,card declined then went thru
+9,08:38,08:47,08:48,mocha,
+10,08:40,08:49,08:50,2 drips,
+11,08:41,08:50,08:52,oat latte,
+12,08:43,08:53,08:54,cappuccino + croissant (warmed),
+13,08:44,08:55,08:57,latte,asked about the menu at the till
+14,08:44,08:57,08:58,tea,
+15,08:46,09:00,09:01,flat white,reader offline ~2 min
+16,08:47,09:01,09:03,2 cappuccinos,
+17,08:49,09:03,09:04,americano + banana bread,
+18,08:50,09:05,09:06,latte,
+19,08:52,09:06,09:08,cortado,reader offline again
+20,08:53,09:08,09:09,drip,

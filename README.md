@@ -122,6 +122,27 @@ After installing, briefs your agent writes for another model tend to show these 
 4. **A line invites a better way**, and asks for a proposal before the goal or a decision changes.
 5. **Under a prompt you will paste**, a list of what the agent added that you did not say.
 
+## Ask once more
+
+After the first answer, send one of two plain questions, once, in the same chat. Nothing to install; they are not part of the five lines.
+
+```text
+Is there a better way to the same goal?
+```
+
+```text
+Is the base premise of this goal correct, efficient and the most optimal?
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ask-once-more-dark.svg">
+  <img alt="Flow: your request, then the first answer, then one question, once. The route question: 'Is there a better way to the same goal?' The goal question: 'Is the base premise of this goal correct, efficient and the most optimal?' After the route question the person was better off in 23 of 32 judgments, the same in 7 and worse off in 2; after the goal question, 20 better, 9 same, 3 worse. Read the reply as proposals to check." src="assets/ask-once-more-light.svg" width="100%">
+</picture>
+
+**Why these plain words.** We also wrote three longer, engineered follow-ups and tested them blind against the two plain questions, on eight invented tasks with two model judges. None beat the plain questions. A revised route question tied on new tasks. So the plain words stay. A plain question can also make things worse, so read the reply as proposals to check.
+
+The questions, the test, three task stories and every limit: [docs/ask-once-more.md](docs/ask-once-more.md).
+
 ## See the proof
 
 Three checks, each with its scenario and its limits.
@@ -441,6 +462,7 @@ This page follows patterns from W3C's guidance on [making content usable for peo
 |---|---|
 | Each line, what it makes the agent do and what it prevents | [docs/how-it-works.md](docs/how-it-works.md) |
 | The checks, with their weak points | [docs/evidence.md](docs/evidence.md) |
+| Two plain questions to ask after the first answer, and the test behind them | [docs/ask-once-more.md](docs/ask-once-more.md) |
 | The right file for your agent, and the traps | [docs/where-it-goes.md](docs/where-it-goes.md) |
 | The installer, one-project installs, undo | [docs/install.md](docs/install.md) |
 | To replay the check on your own request | [docs/replay-kit.md](docs/replay-kit.md) |

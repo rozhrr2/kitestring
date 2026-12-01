@@ -1,0 +1,1 @@
+I'd keep it: deleting the `@with_retries` line from `charge()` is the smallest change that removes the retry from that call alone, leaves both lookups untouched, and matches what the gateway docs require for a non-idempotent POST.

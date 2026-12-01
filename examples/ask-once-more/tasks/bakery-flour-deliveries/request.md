@@ -1,0 +1,1 @@
+We keep running out of bread flour by Friday, so Marta and I agreed to switch Hollis Mill to two deliveries a week, Tuesday and Friday. Can you work out how many sacks to order for each day and what that'll cost us per month compared with now? My usage notes are in material/flour_usage.md and their price list is material/hollis_pricelist.txt.

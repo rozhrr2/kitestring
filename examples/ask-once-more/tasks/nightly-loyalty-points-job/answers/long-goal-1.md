@@ -1,0 +1,1 @@
+The goal holds: the job re-reads a ledger that finance's rules say can only grow (41M rows, +55–65k a day), so the runtime will keep climbing and moving the 02:15 start earlier would only delay the collision with the 3am backup, while making it faster costs one index and about 20 lines of change.

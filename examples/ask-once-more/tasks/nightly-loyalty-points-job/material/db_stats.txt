@@ -1,0 +1,23 @@
+pulled 2026-11-24 (Tue) morning
+
+point_ledger
+  id           bigserial  PK
+  customer_id  bigint
+  points       integer    (negative for redeem/expire/reversal)
+  reason       text
+  note         text
+  created_at   timestamptz
+  indexes: point_ledger_pkey (id), ix_ledger_created_at (created_at)
+  rows: 41,206,553   (+55-65k/day, more in Dec)
+
+customers
+  rows: 382,940
+  points_balance      integer
+  balance_updated_at  timestamptz
+
+customers with any ledger row yesterday: 8,871
+
+nightly_points runtime (from cron log)
+  Nov 2025   ~6 min
+  May 2026   ~22 min
+  Nov 2026   ~47 min    job starts 02:15, backup starts 03:00
