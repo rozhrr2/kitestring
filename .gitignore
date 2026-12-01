@@ -1,0 +1,17 @@
+# Replay trials hold your own requests and replies: keep them out of the repo.
+/trial/
+/trials/
+*.trial/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private working notes
+NOTES-*.md

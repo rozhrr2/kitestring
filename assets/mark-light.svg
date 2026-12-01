@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Kitestring mark</title>
+<desc id="d">A blue kite flying up and to the right on a coral string held at the bottom left.</desc>
+<defs><clipPath id="panel"><rect x="0" y="0" width="512" height="512" rx="96"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecfb"/><stop offset="1" stop-color="#f5f8fc"/></linearGradient></defs>
+<rect x="0.75" y="0.75" width="510.5" height="510.5" rx="96" fill="#f5f8fc" stroke="#d3dde8" stroke-width="1.5"/>
+<g clip-path="url(#panel)"><rect width="512" height="512" fill="url(#sky)"/><path d="M70 470 C 90 420, 60 380, 120 360 S 236.7 307.1 306.7 217.1" fill="none" stroke="#c2410c" stroke-width="10" stroke-linecap="round"/><circle cx="70" cy="470" r="14" fill="#c2410c"/><g transform="translate(300 190) rotate(-14) scale(1.55)"><path d="M0 -70 L-54 -12 L0 -12 Z" fill="#2f7fd0"/><path d="M0 -70 L54 -12 L0 -12 Z" fill="#86bcf0"/><path d="M-54 -12 L0 100 L0 -12 Z" fill="#86bcf0"/><path d="M54 -12 L0 100 L0 -12 Z" fill="#2f7fd0"/><path d="M0 -70 L54 -12 L0 100 L-54 -12 Z" fill="none" stroke="#174a7c" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 -70 L0 100 M-54 -12 L54 -12" stroke="#174a7c" stroke-width="2.2"/></g><path d="M337.5 340.4 C 377.5 370.4, 347.5 410.4, 393.5 436.4" fill="none" stroke="#0b63b6" stroke-width="7" stroke-linecap="round"/></g>
+</svg>
