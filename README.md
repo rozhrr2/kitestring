@@ -122,7 +122,7 @@ After installing, briefs your agent writes for another model tend to show these 
 
 ## See the proof
 
-Two checks, each with its scenario and its limits.
+Three checks, each with its scenario and its limits.
 
 ### On a real request
 
@@ -210,10 +210,24 @@ Their own notes mention some of these moves. None says "I wrote this in your voi
 
 </details>
 
+### On three more invented requests
+
+**The scenario.** Three new requests of three kinds: [a bug fix](examples/book-club-date-bug/README.md), [a research comparison](examples/allotment-rainwater-options/README.md) and [a data summary](examples/plant-sale-totals/README.md), the last one "the plain case". A chat that had never seen the rule wrote them. Kitestring against the plain line, two fresh chats each: 12 replies, two blind judges.
+
+**The result.** In all six judgments, both Kitestring replies ranked above both plain-line replies. The maintainers expected the plain case to tie. It did not.
+
+| Average score, 1 to 5 | Recognise | Room |
+|---|---|---|
+| Kitestring | 4.4 | 4.8 |
+| Plain line | 2.9 | 2.5 |
+
+**The weak points.** Kitestring replies slipped too. One told the person something false ("She was also the only one with sales on both days"). Another filed its own reading under what the owner decided. The run also found a fault in the kit: on Windows, writer chats read the PC's user name off their temporary folder. One judge knew the rule's text. All of it: [docs/evidence.md](docs/evidence.md#4-three-invented-requests).
+
 > [!IMPORTANT]
 > **Limits, in plain sight.**
 > - One real request, two runs per wording, one writer model. A small sample.
-> - The judges ranked the wording before two small fixes. The fixed text was replayed and read, not ranked again.
+> - The three newer requests are invented too, and compared Kitestring with the plain line only.
+> - On the real request, the judges ranked the wording before two small fixes. The fixed text was replayed and read there, not ranked again. The three newer requests were ranked with the published text.
 > - The published heading is generic; the tested one quoted the person it was made for. The published last line drops a pointer to a page that is not part of this repo. The other four working lines are word for word the text that was replayed after the fixes.
 > - The demo is an invented request. It shows behaviour; it is not a benchmark.
 > - Other models, other agents and other kinds of request: unknown until someone replays them.
@@ -334,7 +348,7 @@ Vercel's numbers come from their own framework-specific tasks, and the two numbe
 
 - **You never have your agent write prompts for another model.** No subagents, no workers, no "prompt engineer this": the rule has nothing to act on.
 - **You want briefs that fix a procedure step by step.** The rule hands the way to the model. Only mechanical jobs stay exact.
-- **You need a benchmark before you try anything.** The evidence is one real request and one demo. Replay it on your own request first.
+- **You need a benchmark before you try anything.** The evidence is one real request and four invented ones, with two chats per wording. Replay it on your own request first.
 
 ## If nothing seems to change
 
@@ -407,7 +421,7 @@ The five lines are the product. Everything after the install steps is proof and 
 
 These are intentions, not promises, and there are no dates.
 
-- [x] **Now:** the rule, installers for Claude Code and Codex, a replay kit, one real check.
+- [x] **Now:** the rule, installers for Claude Code and Codex, a replay kit, one real check and four invented ones.
 - [ ] **Next:** replays by other people on other requests and models, install notes checked for more agents, a table of results.
 - [ ] **Later:** variants per model, only if replays show a need.
 

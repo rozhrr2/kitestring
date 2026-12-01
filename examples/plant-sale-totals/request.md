@@ -1,0 +1,1 @@
+can you write me a prompt i can paste into another chat along with our plant sale spreadsheet? i need the total raised, totals per plant and per day, cash vs card, and who sold the most. then a short friendly paragraph for the school newsletter. the data is material/plant-sale.csv and the prices are in material/price-list.md

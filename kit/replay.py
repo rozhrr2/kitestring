@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import shutil
 import stat
 import subprocess
@@ -18,6 +19,11 @@ BASELINE = "Give the model the goal and let it choose the approach."
 FOLLOW_UP = "Write the prompt now with what you have. Put any open questions under it."
 CONTROL_FILES = {".claude", ".codex", ".git", ".mcp.json", "claude.md", "claude.local.md", "agents.md", "agents.override.md"}
 JUDGE = Path(__file__).with_name("judge.md")
+PROFILE_ROOT = re.compile(r"(?:[a-z]:[/\\](?:Users|Documents and Settings)|/(?:Users|home))[/\\]", re.I)
+WRITER_FOLDER = re.compile(r"[/\\]writer-[a-z0-9_]{8}\b", re.I)
+PRIVACY_NOTE = ("Privacy edit by the replay kit: it replaced matching account names with "
+                "[account name] and marked any omitted local-path lines with [local path omitted]. "
+                "The original text is in private/.")
 
 
 def read_text(path):
@@ -208,13 +214,45 @@ def run(args):
         pack(args)
 
 
+def privacy_filters(texts):
+    homes = {str(Path.home()), os.environ.get("USERPROFILE", ""), os.environ.get("HOME", "")}
+    names = {os.environ.get("USERNAME", ""), os.environ.get("USER", "")}
+    for home in homes:
+        names.add(re.split(r"[/\\]", home.rstrip("/\\"))[-1])
+    # A moved trial may mention a different account. A profile path in one
+    # reply can identify a name that appeared by itself in another reply.
+    for text in texts:
+        for root in PROFILE_ROOT.finditer(text):
+            account = re.match(r'([^/\\\r\n<>:"|?*]+)[/\\]', text[root.end():])
+            if account:
+                names.add(account[1])
+    aliases = sorted(filter(None, names), key=len, reverse=True)
+    name_pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, aliases)) + r")(?!\w)", re.I) if aliases else None
+    home_paths = {home.replace("\\", "/").rstrip("/").casefold() for home in homes} - {""}
+    return name_pattern, home_paths
+
+
+def judge_text(text, name_pattern, home_paths):
+    lines = []
+    for line in text.splitlines(keepends=True):
+        normalized = line.replace("\\", "/").casefold()
+        if PROFILE_ROOT.search(line) or WRITER_FOLDER.search(line) or any(home in normalized for home in home_paths):
+            # Paths can contain spaces. Guessing their endpoint can expose a folder.
+            line = "[local path omitted]" + line[len(line.rstrip("\r\n")):]
+        elif name_pattern:
+            line = name_pattern.sub("[account name]", line)
+        lines.append(line)
+    edited = "".join(lines)
+    return PRIVACY_NOTE + "\n\n" + edited if edited != text else text
+
+
 def pack(args):
     root = args.trial.resolve()
     private = root / "private"
     key = checked_key(private)
     material = private / "material"
     request = read_text(material / "request.txt")
-    sections = [read_text(JUDGE).rstrip(), "## Original request\n\n" + request]
+    entries = [("Original request", request)]
     for item in sorted(key["trials"], key=lambda entry: int(entry["label"][1:])):
         label = item["label"]
         path = private / "replies" / f"{label}.json"
@@ -224,21 +262,39 @@ def pack(args):
         reply = record.get("follow_up", record["first"])["reply"]
         if not reply.strip():
             raise ValueError(f"Empty reply for {label}.")
-        sections.append(f"## Reply {label}\n\n{reply}")
+        entries.append((f"Reply {label}", reply))
     destination = root / "judge"
-    page = ("\n\n---\n\n".join(sections) + "\n").encode("utf-8")
+    instructions = read_text(JUDGE).rstrip()
+
+    def render(entries):
+        sections = [instructions] + [f"## {heading}\n\n{body}" for heading, body in entries]
+        return ("\n\n---\n\n".join(sections) + "\n").encode("utf-8")
+
+    filters = privacy_filters(body for _, body in entries)
+    page = render((heading, judge_text(body, *filters)) for heading, body in entries)
+    original = render(entries)
+    if page != original:
+        print("Found a possible account name or local path in the source text. Keep older copies private.")
     if destination.exists():
         pack_file = destination / "pack.md"
         files = destination / "files"
-        if (not pack_file.is_file() or pack_file.read_bytes() != page or not files.is_dir()
+        existing = pack_file.read_bytes() if pack_file.is_file() else None
+        if (existing not in (original, page) or not files.is_dir()
                 or fingerprint(files) != fingerprint(material / "files")):
             raise ValueError("The existing judge folder differs. Move it aside and repeat pack.")
+        if existing != page:
+            with tempfile.TemporaryDirectory(dir=root) as scratch:
+                updated = Path(scratch) / "pack.md"
+                updated.write_bytes(page)
+                os.replace(updated, pack_file)
     else:
         with tempfile.TemporaryDirectory(dir=root) as scratch:
             staged = Path(scratch) / "judge"
             shutil.copytree(material / "files", staged / "files")
             (staged / "pack.md").write_bytes(page)
             staged.rename(destination)
+    if page != original:
+        print("Check the privacy edits marked in pack.md before sharing.")
     print(f"Give each judge only {destination}. Open private/key.json after ranking.")
 
 

@@ -21,10 +21,10 @@ If your agent never writes prompts for other models or chats, the rule has nothi
 ## Does it work?
 
 **What is the proof?**
-On one real request, two blind judges each ranked the two Kitestring replies first and second out of eight. On an invented demo, both put a Kitestring reply first. The samples are small. All of it, with its limits, is on the [Evidence](evidence.md) page.
+On one real request, two blind judges each ranked the two Kitestring replies first and second out of eight. On an invented demo, both put a Kitestring reply first. On three more invented requests, both judges ranked both Kitestring replies above both plain-line replies every time. The samples are small, and some Kitestring replies slipped too. All of it, with its limits, is on the [Evidence](evidence.md) page.
 
 **Why not just say "give the model the goal and let it choose the approach"?**
-That plain line was one of the four wordings in the real check, and it ranked in the bottom group. The prompts the agent wrote under it fixed a procedure and told the model not to add ideas of its own. In the demo it landed between Kitestring and no rules file, and the judges disagreed about whether it beat having nothing. See [Evidence](evidence.md).
+That plain line was one of the four wordings in the real check, and it ranked in the bottom group. The prompts the agent wrote under it fixed a procedure and told the model not to add ideas of its own. In the demo it landed between Kitestring and no rules file, and the judges disagreed about whether it beat having nothing. On three more invented requests it ranked below Kitestring in all six judgments: its prompts fixed word counts, wrote the person a role they never claimed, and in one case told the model to leave out something the person had asked for. See [Evidence](evidence.md#4-three-invented-requests).
 
 **Does it work on other models and agents?**
 Unknown beyond what was tested. The writers tested were Claude Fable 5.2 and, once installed, Codex with GPT 6.2 Astra. Other models, other agents and other kinds of request are unknown until someone replays them, and you can: see [Replay kit](replay-kit.md).

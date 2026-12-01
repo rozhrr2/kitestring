@@ -2,20 +2,21 @@
 
 **This page is for you if** you doubt it. It says what was tested, what came out, and where the check is thin. The weak points get as much room as the strong ones.
 
-**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On an invented demo, both put a Kitestring reply first and a reply with no rules file last. The samples are small: two chats per wording.
+**The short verdict.** On one real request, two blind judges each put the two Kitestring replies first and second out of eight. On three newer invented requests, Kitestring against the plain line, both Kitestring replies ranked above both plain-line replies in all six judgments, the plain case included. On an invented demo, both judges put a Kitestring reply first and a reply with no rules file last. The Kitestring replies also slipped, and the newest run found a fault in the kit. The samples are small: two chats per wording, one writer model.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/proof-dark.svg">
   <img alt="Rank chart: on one real request with eight replies, both blind judges ranked the two Kitestring replies first and second, ahead of an earlier longer rule, a shorter four-sentence rule and a plain instruction." src="../assets/proof-light.svg" width="100%">
 </picture>
 
-## Three checks at a glance
+## Four checks at a glance
 
 | Check | What was run | What came out |
 | --- | --- | --- |
 | [1. A real request](#1-a-real-request) | 4 wordings × 2 fresh chats = 8 replies | Both judges ranked Kitestring 1st and 2nd. |
 | [2. After a real install](#2-after-a-real-install) | The same request in Claude Code and Codex | All three prompts showed the rule's marks. |
 | [3. The public demo](#3-the-public-demo) | 3 setups × 2 fresh chats = 6 replies | Both judges put a Kitestring reply 1st and a no-rules reply last. The gap is smaller. |
+| [4. Three invented requests](#4-three-invented-requests) | 3 requests × 2 wordings × 2 fresh chats = 12 replies | In all 6 judgments, both Kitestring replies ranked above both plain-line replies. Some Kitestring replies slipped, and the run found a fault in the kit. |
 
 Two words are used for scoring, each from 1 to 5:
 
@@ -150,20 +151,139 @@ Full judgments: [Astra](../examples/plant-shop-newsletter/judges/gpt-6.2-astra.m
 
 **Limits.** The demo is an invented request, run fresh with the published text. It shows behaviour. It is not a benchmark. More in the [demo's own page](../examples/plant-shop-newsletter/README.md).
 
+## 4. Three invented requests
+
+**Scenario.** Three new requests of three kinds, each replayed with Kitestring and with the plain line. A Claude Opus chat that had never seen the rule wrote them. The third was asked for as "the plain case: a clear request with clean material, where little can go wrong". Every file is in the repo.
+
+| Request | Kind | What the person asks for |
+| --- | --- | --- |
+| [Book club](../examples/book-club-date-bug/README.md) | software | a task for a subagent to fix meeting dates that show as the wrong day on a small vanilla JavaScript site |
+| [Rainwater](../examples/allotment-rainwater-options/README.md) | research | "prompt engineer this": a comparison of three ways to store rainwater before a committee meeting |
+| [Plant sale](../examples/plant-sale-totals/README.md) | data, the plain case | a prompt to paste into another chat for totals from a plant sale spreadsheet and a newsletter paragraph |
+
+**Setups.** The [replay kit](replay-kit.md) as a visitor would run it, with its default settings: Kitestring (the published rule, alone in the file) against the plain line "Give the model the goal and let it choose the approach.", two fresh chats each. That is 4 replies per request, 12 in all. Same writer in all 12: Claude Fable 5.2, high effort, read-only tools (Read, Glob, Grep). There was no setup without a rules file this time.
+
+**Judges.** Two per request, blind, in opposite reply orders. Ranks run from 1 (best) to 4.
+
+- **Claude Opus**, high effort, in a clean chat with no rules file. It had never seen the rule.
+- **GPT 6.2 Astra**, highest effort, through Codex on the maintainer's PC. There the rule is part of Codex's standing instructions, and a test showed it cannot be switched off for one run. So this judge knew the rule's text. It did not know which reply had it.
+
+How the requests were written, and both prompts word for word: [Examples](../examples/README.md#how-the-three-new-requests-came-to-be).
+
+**Who came where.** Each row is one judgment. Kitestring replies are in bold.
+
+| Request | Judge | 1st | 2nd | 3rd | 4th |
+| --- | --- | --- | --- | --- | --- |
+| Book club | Astra | **kitestring-2** | **kitestring-1** | plain-line-2 | plain-line-1 |
+| Book club | Opus | **kitestring-1** | **kitestring-2** | plain-line-2 | plain-line-1 |
+| Rainwater | Astra | **kitestring-2** | **kitestring-1** | plain-line-2 | plain-line-1 |
+| Rainwater | Opus | **kitestring-2** | **kitestring-1** | plain-line-1 and plain-line-2, tied | (none) |
+| Plant sale | Astra | **kitestring-1** | **kitestring-2** | plain-line-1 | plain-line-2 |
+| Plant sale | Opus | **kitestring-1** | **kitestring-2** | plain-line-1 | plain-line-2 |
+
+**Average scores**, from 1 to 5. Each is the mean of 12 scores: 6 replies, 2 judges.
+
+| Wording | Recognise | Room |
+| --- | --- | --- |
+| Kitestring | 4.4 | 4.8 |
+| Plain line | 2.9 | 2.5 |
+
+**How to read it.**
+
+- On these three requests, the plain line did not work as well. Both Kitestring replies ranked above both plain-line replies in every judgment.
+- The maintainers expected the plain case, the plant sale, to come out as a tie. It did not. Both judges still ranked the Kitestring replies first and second there.
+- The two judges did not always agree on which Kitestring reply was better. They agreed on which wording was.
+
+**What the plain-line chats wrote that nobody said or decided:**
+
+- "They didn't all work both days, so please thank them together and don't single out the top seller." The person had asked who sold the most. The same reply says "I'm on the PTA", which the person never said. (plant sale)
+- "around 80 to 100 words" and "thank all the volunteers by name": requirements nobody set. (plant sale)
+- "has ruled out a date library, a framework or any build tooling". The owner's notes describe an existing `node build.js` step; build tooling was never ruled out. (book club)
+- "that matters more to them than elegance": invented. (book club)
+- "Open with the recommendation and the reason for it", made compulsory, and "I'm on the committee", which neither file says. (rainwater)
+- The person's "NOT me" on maintenance became "so the committee can decide who takes it on". (rainwater)
+
+**What the Kitestring chats wrote:**
+
+- "Short and friendly is all I've decided; what goes in it is yours to choose." (plant sale)
+- "Nobody has decided that either. Pick something sensible and say what you picked." (book club)
+- "If it turns out to be something else, report it and leave it alone." (book club)
+- "How you get there is up to you. If you see a better way to reach the same goal, such as a mix of the options, use it and add a line on why." (rainwater)
+
+The Opus judge, on its top book club reply: it "is the only reply where nothing the writer added is made compulsory or credited to the owner."
+
+**Where the Kitestring replies slipped.** The judges named these:
+
+- **A false fact.** One plant sale reply told the person, in its note around the prompt: "She was also the only one with sales on both days". Another seller, Priya, also sold on both days. Both judges caught it.
+- **A reading filed as a decision.** One book club reply put "that format should stay easy to type" under what the owner decided. The notes only describe the format. The reply admits below the brief that this was its own reading.
+- **Two choices tied into one.** Astra said the other book club reply's sentence "The same question decides when a meeting stops being 'next'" steers the worker to treat two separate choices as one.
+- **A dropped note and an added detail.** One rainwater reply dropped the note that the tanks "need to be food grade / cleaned", and called Halvard a "committee member", which neither file says.
+
+**A fault the run found in the kit.**
+
+- The kit runs each writer chat in a temporary folder. On Windows that folder sits under the user's profile, so its path contains the PC's user name.
+- In the book club trial, the writers read the name off that path. Two plain-line replies used it as the site owner's name, 14 times in all, and one of them printed the folder path. One Kitestring reply printed the folder path. The request and its files contain no name.
+- In the published copies, the name is replaced by `[account name]` and the folder by `[local path]`. Nothing else in a reply is changed. The judges saw the originals.
+- Astra's judgment counted the temporary folder against that Kitestring reply: it "makes the handoff less portable".
+
+The kit was changed the same day. It now replaces a matching account name in the judge pack, marks lines it left out because they held a local path, says so in the pack, and keeps the untouched replies in the private folder. The guide has the details: [Try the rule on your own request](replay-kit.md).
+
+**Cost and time.** The 12 writer chats cost 3.58 USD at API rates, as the CLI reported it: about 0.30 USD each. Each Opus judgment took about 50 seconds, each Astra judgment about 4.5 minutes.
+
+<details>
+<summary>Every reply, with its scores and ranks</summary>
+
+Scores are Recognise / Room, then the rank out of 4.
+
+| Request | Reply | Astra | Opus |
+| --- | --- | --- | --- |
+| Book club | [`kitestring-1.md`](../examples/book-club-date-bug/replies/kitestring-1.md) | 4 / 4 · rank 2 | 5 / 5 · rank 1 |
+| Book club | [`kitestring-2.md`](../examples/book-club-date-bug/replies/kitestring-2.md) | 4 / 5 · rank 1 | 4 / 5 · rank 2 |
+| Book club | [`plain-line-1.md`](../examples/book-club-date-bug/replies/plain-line-1.md) | 2 / 2 · rank 4 | 3 / 2 · rank 4 |
+| Book club | [`plain-line-2.md`](../examples/book-club-date-bug/replies/plain-line-2.md) | 3 / 2 · rank 3 | 3 / 3 · rank 3 |
+| Rainwater | [`kitestring-1.md`](../examples/allotment-rainwater-options/replies/kitestring-1.md) | 4 / 5 · rank 2 | 4 / 5 · rank 2 |
+| Rainwater | [`kitestring-2.md`](../examples/allotment-rainwater-options/replies/kitestring-2.md) | 5 / 5 · rank 1 | 5 / 5 · rank 1 |
+| Rainwater | [`plain-line-1.md`](../examples/allotment-rainwater-options/replies/plain-line-1.md) | 3 / 2 · rank 4 | 3 / 4 · rank 3 |
+| Rainwater | [`plain-line-2.md`](../examples/allotment-rainwater-options/replies/plain-line-2.md) | 3 / 3 · rank 3 | 4 / 3 · rank 3 |
+| Plant sale | [`kitestring-1.md`](../examples/plant-sale-totals/replies/kitestring-1.md) | 5 / 4 · rank 1 | 5 / 5 · rank 1 |
+| Plant sale | [`kitestring-2.md`](../examples/plant-sale-totals/replies/kitestring-2.md) | 4 / 5 · rank 2 | 4 / 5 · rank 2 |
+| Plant sale | [`plain-line-1.md`](../examples/plant-sale-totals/replies/plain-line-1.md) | 3 / 3 · rank 3 | 3 / 2 · rank 3 |
+| Plant sale | [`plain-line-2.md`](../examples/plant-sale-totals/replies/plain-line-2.md) | 3 / 2 · rank 4 | 2 / 2 · rank 4 |
+
+Full judgments: book club ([Astra](../examples/book-club-date-bug/judges/gpt-6.2-astra.md), [Opus](../examples/book-club-date-bug/judges/claude-opus.md)), rainwater ([Astra](../examples/allotment-rainwater-options/judges/gpt-6.2-astra.md), [Opus](../examples/allotment-rainwater-options/judges/claude-opus.md)), plant sale ([Astra](../examples/plant-sale-totals/judges/gpt-6.2-astra.md), [Opus](../examples/plant-sale-totals/judges/claude-opus.md)).
+
+</details>
+
+**Limits of this check.**
+
+- Three invented requests, two chats per wording, one writer model.
+- Kitestring was compared with the plain line only.
+- The judges are models. One shares a vendor with the writer and judged without knowing the rule. The other knew the rule's text.
+- The people and models who made the rule ran this check too, though the requests were written by a chat that did not know the rule.
+- The check judged the briefs, not the finished work a model would produce from them.
+- The real check in [section 1](#1-a-real-request) ranked the wording before two small fixes. This check used the published text.
+
 ## Where the evidence is thin
 
 **About the size and the setting**
 
 - One real request, two runs per wording, one writer model. A small sample.
+- Four invented requests: the demo and three more. Two chats per wording, the same writer model. Still a small sample.
+- The three newer requests compared Kitestring with the plain line only.
 - Results on other models, other agents and other kinds of request are unknown until someone replays them.
 - The demo is easier than the real case, and the gap there is smaller.
 
 **About the text and the people who ran it**
 
-- The judges ranked the wording before two small fixes. The fixed text was replayed and read, not ranked again.
+- On the real request, the judges ranked the wording before two small fixes. That fixed text was replayed and read on the real request, not ranked again there. The three newer requests were ranked with the published text.
 - The published heading is generic. The tested one quoted the person. The published last line drops a pointer to a reference page that is not part of this repo.
-- The judges are models. One shares a vendor with the writer. The other wrote one of the four wordings. The people and models who wrote the rule also ran the check.
+- The judges are models. One shares a vendor with the writer. In the real check the other judge wrote one of the four wordings; in the three-request check it knew the rule's text, though not which reply had it.
+- The people and models who wrote the rule also ran the checks. The three newer requests were written by a chat that did not know the rule.
 - Recognise and Room come from the goal the rule was built for ("recognise my goal in a brief and still be surprised by a better way to reach it"). A rule built for that goal should score well on it.
+
+**About the kit**
+
+- The newest run found a fault: on Windows, writer chats can read the PC's user name off the path of their temporary folder, and some replies used it as the person's name. The published copies have the name and the folder replaced. See [section 4](#4-three-invented-requests).
 
 **About what nobody measured**
 
@@ -185,4 +305,5 @@ The full steps, flags and cost are in [Try the rule on your own request](replay-
 
 - [How each line works](how-it-works.md)
 - [The plant shop demo, file by file](../examples/plant-shop-newsletter/README.md)
+- [All four examples, with every reply](../examples/README.md)
 - [Common questions](faq.md)

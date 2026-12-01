@@ -35,11 +35,13 @@ If a run stops, repeat the run command. It skips saved replies. An interrupted, 
 
 ### 3. Rank, then reveal
 
-1. Before sharing, inspect **`../trial/judge/files/`**, including hidden files. Check `pack.md` for replies that identify their own wording. Make two copies of **only `../trial/judge/`** outside the trial.
+1. Before sharing, read **`../trial/judge/pack.md`** for personal names, local paths and replies that identify their own wording. Inspect **`../trial/judge/files/`**, including hidden files, filenames and file contents. Attachments are copied as supplied. Make two copies of **only `../trial/judge/`** outside the trial after this check.
 2. The kit produces one pack, so both copies start in the same order. To give the judges different orders, reverse the reply sections in the second judge's copy of `pack.md`. Move each `## Reply P…` heading with its full reply. Keep the labels and the private key unchanged.
 3. Give each judge their own copy. Use a fresh chat for each model judge. Ask “Read pack.md, check the files it names, and rank the replies using its two scores.” A person, Claude or Codex can judge. The automated writer comparison uses Claude Code's project instruction file.
 4. Keep each judge's ranking before opening **`../trial/private/key.json`**. Match labels such as `P2` to the wording and repeat. A difference on this request is evidence about this request.
 
-The kit shuffles the labels and run order independently. The pack contains the request and whole replies. The private directory keeps the key, raw answer text, follow-up history and any model or usage metadata the CLI returned. To rebuild a moved pack offline, run `python3 kit/replay.py pack ../trial`.
+The kit shuffles the labels and run order independently. In the request and selected replies, it masks matching account names and omits lines containing a recognised home or writer-folder path. Each edited section tells the judge what changed. The private directory keeps the original request, raw answer text, key, follow-up history and any model or usage metadata the CLI returned. A writer can guess a name or use a nickname the kit cannot recognise, so read the pack before sharing it.
+
+For an existing trial, run `python3 kit/replay.py pack ../trial` offline. It can update the original generated pack in place. If you changed the pack or its attachments, move the old judge folder somewhere private and run the command again. Replace any earlier copies you intended to share.
 
 **Check the tools offline** with `python3 -B -m unittest discover -s tests -v`. The suite uses synthetic replies and temporary instruction files.

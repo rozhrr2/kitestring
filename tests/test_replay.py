@@ -27,6 +27,14 @@ class ReplayTests(unittest.TestCase):
         self.custom.write_text("Candidate wording 42", encoding="utf-8")
         self.private = self.out / "private"
         self.log = io.StringIO()
+        home = Path("Z:/Synthetic-Profiles/Quillfinch")
+        identity = patch.dict(os.environ, {"USER": "FinchLogin", "USERNAME": "FinchLogin",
+                                           "HOME": str(home), "USERPROFILE": str(home)})
+        identity.start()
+        self.addCleanup(identity.stop)
+        profile = patch.object(Path, "home", return_value=home)
+        profile.start()
+        self.addCleanup(profile.stop)
 
     def command(self, *args):
         with redirect_stdout(self.log):
@@ -158,6 +166,68 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "agent settings"):
             self.command("pack", self.out)
         self.assertFalse((self.out / "judge").exists())
+
+    def test_repack_removes_names_and_writer_path_from_legacy_pack(self):
+        key = self.prepare("--runs", "1")
+        folder = r"C:\Users\Wren Finch\AppData\Local\Temp\writer-ygd7a1i9"
+        replies = {"P1": "The site belongs to WREN FINCH, who runs an online book club.",
+                   "P2": (f"Keep the schedule.\n- Working directory: {folder}\nUse the notes.\n"
+                          "Alternate location: /scratch/writer-abcdefgh"),
+                   "P3": "Unrelated text: Quillfinches and FinchLogin2."}
+        originals = {}
+        for item in key["trials"]:
+            label = item["label"]
+            path = self.private / "replies" / f"{label}.json"
+            record = {"first": {"reply": replies[label]}}
+            if label == "P2":
+                record = {"first": {"reply": "Which day?"}, "follow_up": record["first"]}
+            originals[path] = json.dumps(record).encode()
+            path.write_bytes(originals[path])
+
+        # Reproduce the published pack format, independently of the new renderer.
+        judge = self.out / "judge"
+        (judge / "files" / self.material.name).mkdir(parents=True)
+        (judge / "files" / self.material.name / "list.txt").write_bytes(b"Original source\r\n")
+        sections = [replay.JUDGE.read_text(encoding="utf-8").rstrip(),
+                    "## Original request\n\n" + self.request.read_text(encoding="utf-8")]
+        sections.extend(f"## Reply {label}\n\n{body}" for label, body in replies.items())
+        page = judge / "pack.md"
+        legacy = ("\n\n---\n\n".join(sections) + "\n").encode()
+        page.write_bytes(legacy + b"Personal judge notes")
+        with self.assertRaisesRegex(ValueError, "Move it aside"):
+            self.command("pack", self.out)
+        self.assertEqual(page.read_bytes(), legacy + b"Personal judge notes")
+        page.write_bytes(legacy)
+        self.command("pack", self.out)
+        safe = page.read_bytes()
+        self.assertNotIn(b"wren finch", safe.lower())
+        self.assertNotIn(b"writer-ygd7a1i9", safe)
+        self.assertNotIn(b"AppData", safe)
+        self.assertNotIn(b"/scratch", safe)
+        self.assertIn(b"The site belongs to [account name], who runs an online book club.", safe)
+        self.assertIn(b"Keep the schedule.\n[local path omitted]\nUse the notes.", safe)
+        self.assertIn(("## Reply P3\n\n" + replies["P3"]).encode(), safe)
+        self.assertEqual(safe.count(b"Privacy edit by the replay kit"), 2)
+        self.assertIn("Keep older copies private", self.log.getvalue())
+        self.command("pack", self.out)
+        self.assertEqual(page.read_bytes(), safe)
+        for path, original in originals.items():
+            self.assertEqual(path.read_bytes(), original)
+
+    @patch("kit.replay.shutil.which", return_value="fake-writer")
+    @patch("kit.replay.subprocess.run")
+    def test_run_catches_local_names_without_a_profile_path_in_the_replies(self, writer, which):
+        self.request.write_text("Use the supplied files.\nSource: " + str(Path.home() / "notes"),
+                                encoding="utf-8")
+        self.prepare("--runs", "1")
+        writer.return_value = self.result([], "Quillfinch asked FINCHLOGIN to review it.")
+        self.command("run", self.out)
+        page = (self.out / "judge" / "pack.md").read_text(encoding="utf-8")
+        self.assertNotIn("quillfinch", page.lower())
+        self.assertNotIn("finchlogin", page.lower())
+        self.assertIn("Use the supplied files.\n[local path omitted]", page)
+        self.assertIn("[account name] asked [account name] to review it.", page)
+        self.assertEqual(page.count("Privacy edit by the replay kit"), 4)
 
     def test_judge_handoff_explains_how_to_vary_reply_order(self):
         guide = Path(__file__).resolve().parents[1] / "docs" / "replay-kit.md"
