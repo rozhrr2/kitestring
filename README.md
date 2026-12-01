@@ -166,6 +166,12 @@ Is the base premise of this goal correct, efficient and the most optimal?
 
 The questions, the test, three task stories and every limit: [docs/ask-once-more.md](docs/ask-once-more.md).
 
+## Ways to use it
+
+**Write the prompt in a side chat.** Open one and ask two agents to prepare your prompt together. One can draft it and the other can check it against your request.
+
+Paste only the finished prompt into your main chat and pick up where you left off. This is one of the repo owner's favourite ways to use Kitestring, because the drafts, checks and back-and-forth stay out of the main chat's context.
+
 ## See the proof
 
 Four checks, each with its scenario and its limits.
