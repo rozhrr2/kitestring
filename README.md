@@ -8,6 +8,7 @@
 - **Checked in:** Claude Code and Codex.
 - **Other agents:** paste it into their always-loaded rules file (not checked).
 - **Costs:** about 1 KB of text. Installing it is local, and your agent reads it as part of its normal chat context. MIT licence.
+- **What the checks showed:** blind judges ranked the Kitestring briefs first on one real request, and above a plain instruction on three invented ones. The finished work came out about equal. [See the proof](#see-the-proof).
 
 [Install in a minute](#install-in-a-minute) · [See the proof](#see-the-proof) · [Read one real brief](examples/plant-shop-newsletter/replies/kitestring-1.md) · [How it works](#how-it-works) · [Questions a sceptic asks](#questions-a-sceptic-asks)
 
@@ -15,14 +16,26 @@
 
 ## See the idea in ten seconds
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/workshop-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workshop-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workshop-dark.svg">
+  <img src="assets/workshop-light.svg" width="640" alt="Workshop illustration. “Maybe use slides?” The ordinary brief requires a slide deck. Its caption reads “Your maybe became an order.” The Kitestring brief keeps the workshop free and the room booked for Tuesday. Slides are one option.">
+</picture>
+
+> [!NOTE]
+> This workshop example is an illustration written for this page. It is not output from a run. The real quotes, with their scenario, are in [See the proof](#see-the-proof).
+
+<details>
+<summary><b>The same example as text</b></summary>
+
 | | What the agent's brief says |
 |---|---|
 | **Your request** | "Help me plan a free workshop. I booked the room for Tuesday. Maybe use slides?" |
 | **Without the rule** | "Prepare a slide deck for the workshop." Your *maybe* became an order. |
 | **With Kitestring** | "Decided: the workshop is free, and the room is booked for Tuesday. Slides are one option; pick the format that fits and tell me why in a line." |
 
-> [!NOTE]
-> This workshop example is an illustration written for this page. It is not output from a run. The real quotes, with their scenario, are in [See the proof](#see-the-proof).
+</details>
 
 ## The five lines
 
@@ -43,6 +56,16 @@ Applies to every prompt you write for another model or chat: a subagent's task, 
 The same text is in [rule/kitestring.md](rule/kitestring.md).
 
 ## Install in a minute
+
+**Ask your agent.** Open your project in Claude Code or Codex and send this message:
+
+```text
+Install Kitestring from https://github.com/rozhrr2/kitestring for this project. Put its marked block once at the top of the instruction file you already read, preserving the existing bytes. Tell me the file and how to undo it.
+```
+
+Then start a new chat in that project. This installs the rule for that one project. What was checked, and its limits: [docs/install.md](docs/install.md#ask-your-agent).
+
+**Or do it by hand**, for all your projects:
 
 1. Open the file your agent reads in every chat. Create it if it is not there.
 
@@ -456,7 +479,7 @@ These are intentions, not promises, and there are no dates.
 - [ ] **Next:** replays by other people on other requests and models, install notes checked for more agents, a table of results.
 - [ ] **Later:** variants per model, only if replays show a need.
 
-**Ran a replay?** Open an issue with your request type, the model, and the judges' rankings. Results from other agents and models are the next step on the road above.
+**Ran a replay?** [Share it with the replay form](https://github.com/rozhrr2/kitestring/issues/new?template=replay.yml): your request type, the model, and the judges' rankings. A result against the rule is as welcome as one for it. Results from other agents and models are the next step on the road above.
 
 ## Who made it
 

@@ -1,5 +1,32 @@
 # Install in one minute
 
+Three ways: ask your agent (one project), run a script, or copy and paste.
+
+## Ask your agent
+
+With your project open in Claude Code or Codex, send this message:
+
+```text
+Install Kitestring from https://github.com/rozhrr2/kitestring for this project. Put its marked block once at the top of the instruction file you already read, preserving the existing bytes. Tell me the file and how to undo it.
+```
+
+Then start a fresh chat in that project. The agent reads the rule from this repository and puts the marked block at the top of the instruction file it already reads for that project. If there is no such file, it creates one.
+
+**What was checked (1 December 2026).** Claude Code 2.1.332 with Claude Fable 5.2, and Codex CLI 0.172.0 with GPT 6.2 Astra. Fresh chats that could write only inside a throwaway test folder.
+
+| Test project | Claude Code | Codex |
+| --- | --- | --- |
+| Already has an instruction file | Block added once at the top of `AGENTS.md`. The lines that were there stayed byte for byte. A second ask changed nothing. | Block added once at the top of `AGENTS.override.md`, which had instructions in it, so Codex reads it in place of `AGENTS.md`. The lines that were there stayed byte for byte. A second ask changed nothing. |
+| Empty | Created `CLAUDE.md` holding exactly the rule. | Created `AGENTS.md` holding exactly the rule. |
+
+In all four cases the agent named the file and told how to undo it.
+
+**Why three sentences and not one.** The short ask "Install Kitestring from https://github.com/rozhrr2/kitestring for me" also installed the rule in both agents. But Claude Code picked the file for all projects, and Codex gave no undo steps. Asked for the project with only the first sentence, Claude Code changed spacing in the lines that were already there.
+
+**Limits.** One chat per case. Other models, effort settings and agents were not checked. Installing for all your projects by asking was not checked in a real home folder; use the script or the copy-and-paste steps for that. Your agent is a model following a sentence, so read what it reports before you rely on it.
+
+## Run a script
+
 Download the repository with **Code → Download ZIP**, unzip it, and open a terminal in the folder containing `install/`. Pick the assistant you use. The first command shows the destination and the exact Markdown block. The second puts it there.
 
 ### Windows · PowerShell
@@ -47,7 +74,7 @@ python3 install/install.py --target claude --remove --apply
 
 The script removes the marked block, keeps later edits outside it, and deletes a file it created if it still contains just the rule. If someone edited the block itself, the installer stops and points you to the source for comparison.
 
-### Copy and paste · any OS
+## Copy and paste · any OS
 
 1. Open the single Markdown file in [the rule folder](../rule/). On GitHub choose **Code** or **Raw** to see the two HTML comment markers.
 2. Copy the entire file, including both markers. Paste it once on its own lines into the instruction file from the table. Create the file and its folder if needed.

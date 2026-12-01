@@ -45,3 +45,7 @@ The kit shuffles the labels and run order independently. In the request and sele
 For an existing trial, run `python3 kit/replay.py pack ../trial` offline. It can update the original generated pack in place. If you changed the pack or its attachments, move the old judge folder somewhere private and run the command again. Replace any earlier copies you intended to share.
 
 **Check the tools offline** with `python3 -B -m unittest discover -s tests -v`. The suite uses synthetic replies and temporary instruction files.
+
+### Share your result
+
+Keep the trial folder private. Once you have matched the ranks and scores to each wording, remove private details from your title, summary and any quotes. Ties and results that favour another wording are welcome. [Share a public replay report](https://github.com/rozhrr2/kitestring/issues/new?template=replay.yml).

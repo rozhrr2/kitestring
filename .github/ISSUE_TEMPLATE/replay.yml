@@ -1,0 +1,52 @@
+name: Share a replay
+description: Public report. Remove private details before typing, including in the title.
+title: "Replay: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use a short, anonymous title and request summary. Remove names, local paths, private links and secrets from anything you quote. Keep the trial folder and its `private/` files to yourself.
+
+        A win for another wording, a tie and a win for Kitestring are equally welcome. Short answers are enough.
+  - type: input
+    id: request
+    attributes:
+      label: What did you ask the writer to brief another model to do?
+      placeholder: Compare two ways to store rainwater for a shared garden.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Writer and fresh chats
+      description: Give the model, effort setting, wordings and number of fresh chats per wording.
+      placeholder: "Sonnet, high effort. Kitestring and the plain line, two chats each."
+    validations:
+      required: true
+  - type: input
+    id: judges
+    attributes:
+      label: Who ranked the replies?
+      description: Give model names or say “human”. For each judge, say whether the wordings were hidden until after ranking.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Ranks and scores
+      description: For each judge, list each wording and repeat with its rank, Recognise (goal and decisions, 1–5) and Room (choices left open, 1–5). Keep ties. Mark missing scores as unscored.
+      placeholder: "One row per reply works: Judge | wording and repeat | rank | Recognise | Room"
+    validations:
+      required: true
+  - type: input
+    id: limits
+    attributes:
+      label: What limits this result?
+      placeholder: One request. One reply named its wording, so a judge could have guessed it.
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: What did the scores miss?
+      description: If you can share a short quote, say which wording and repeat it came from and what it shows. A reply label plus its wording is enough to identify the source.

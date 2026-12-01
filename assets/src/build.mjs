@@ -1,14 +1,17 @@
 // Builds every picture on the Kitestring page, in a light and a dark version.
-// Usage:  node assets/src/build.mjs            (writes assets/<name>-light.svg and -dark.svg)
-//         node assets/src/build.mjs --png      (also renders assets/social-preview.png with Edge or Chrome;
-//                                              set BROWSER=<path to msedge or chrome> if it is not found)
+// Usage:  node assets/src/build.mjs             (all SVGs, plus media when renderers are available)
+//         node assets/src/build.mjs --svg-only  (Node alone)
+//         node assets/src/build.mjs --media     (require a browser and FFmpeg for a release build)
+//         node assets/src/build.mjs --png       (SVGs and PNGs; requires Edge or Chrome)
+// BROWSER selects Edge/Chrome. FFMPEG selects ffmpeg; otherwise it is looked up on PATH.
 // No dependencies. Colours, type sizes and the kite live here once, so the whole family changes with one edit.
 
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { EOL, tmpdir } from 'node:os';
+import { exportWorkshop } from './export-workshop.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '..');
@@ -883,8 +886,121 @@ function social() {
   };
 }
 
+// The workshop is an illustration adapted from the README. The final SVG state is
+// the entire comparison, including in readers that ignore CSS animation.
+const WORKSHOP = {
+  width: 560, height: 516, duration: 14,
+  transitions: [{ at: 3.6, fade: 0.4 }, { at: 7.2, fade: 0.4 }],
+};
+
+function workshop(t, beat = 'animated') {
+  const { width: w, height: h, transitions: [ordinary, withRule] } = WORKSHOP;
+  const line = (d, color, sw = 2) =>
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const rect = (x, y, width, height, rx, fill, stroke = 'none', sw = 1.5) =>
+    `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const label = (x, y, s, color = t.muted) => T(x, y, s, { size: TYPE.small, weight: 600, fill: color });
+  const words = (x, y, s, o = {}) => T(x, y, s, { size: TYPE.h, fill: t.ink, ...o });
+
+  // The two reveals share exactly the same times as the upload movie.
+  const animated = beat === 'animated';
+  const css = animated ? `<style>
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes disappear { from { opacity: 1 } to { opacity: 0 } }
+  .formats { animation: disappear ${ordinary.fade}s linear ${ordinary.at}s both }
+  .ordinary { animation: appear ${ordinary.fade}s linear ${ordinary.at}s both }
+  .deck { animation: disappear ${withRule.fade}s linear ${withRule.at}s both }
+  .decision { animation: appear ${withRule.fade}s linear ${withRule.at}s both }
+}
+</style>` : '';
+  const layer = (name, visible, content) => {
+    if (!animated) return visible ? content : '';
+    return `<g class="${name}" opacity="${visible ? 1 : 0}">${content}</g>`;
+  };
+
+  // The request and illustration credit stay in place for the entire sequence.
+  let b = rect(0, 0, w, h, 0, t.card);
+  b += kite(37, 28, 0.21, 16, t, { tail: false }) +
+    line('M37 41 Q34 53 21 49', t.held, 2.2);
+  b += words(60, 43, 'Kitestring', { weight: 750 });
+  b += T(w - 26, 42, 'Workshop illustration', { size: TYPE.small, fill: t.muted, anchor: 'end' });
+  b += line('M26 63 H534', t.cardLine, 1.5);
+  b += label(28, 100, 'Your request');
+  b += words(28, 138, 'Plan a free workshop.');
+  b += words(28, 172, 'Room booked for Tuesday.');
+  b += words(26, 229, 'Maybe use slides?', { size: 49, weight: 750, fill: t.free, ls: -1 });
+  // An open-ended pencil mark ties the tentative wording to the format choice.
+  b += line('M29 240 Q87 235 146 238', t.free, 3.5);
+
+  // The inset sheet keeps the two briefs together as the example fills in.
+  b += rect(16, 259, 528, 247, 13, t.line);
+  b += rect(14, 255, 532, 247, 13, t.panel, t.cardLine);
+
+  // The opening drawing shows a few possible workshop formats in the same ink.
+  // The slide motif returns on its own when the ordinary brief mandates a deck.
+  function slide(x, y, s, neutral = false) {
+    const ink = neutral ? t.muted : t.free;
+    const soft = neutral ? t.panel : t.freeSoft;
+    let art = rect(7, 6, 99, 65, 6, t.card, t.line, 2);
+    art += rect(0, 0, 99, 65, 6, t.card, ink, 2.5);
+    art += rect(9, 10, 81, 41, 2, soft);
+    art += line('M20 42 L35 27 L46 36 L59 20 L78 41', ink, 2.8);
+    art += line('M11 57 H38', ink, 2);
+    return `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
+  }
+  let options = line('M35 427 C90 430 132 340 190 363 S289 426 371 370 S483 338 526 355', t.line, 2.5);
+  options += `<g transform="rotate(-7 110 376)">${slide(52, 340, 1.13)}</g>`;
+  let discussion = rect(0, 0, 87, 53, 13, t.freeSoft, t.free, 2.5);
+  discussion += `<path d="M19 52 v12 l17 -12" fill="${t.freeSoft}" stroke="${t.free}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  discussion += line('M16 19 H63 M16 31 H49', t.free, 3);
+  discussion += rect(44, 36, 62, 39, 10, t.card, t.free, 2.5);
+  discussion += `<path d="M89 74 v10 l-12 -10" fill="${t.card}" stroke="${t.free}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  discussion += line('M56 54 H88', t.free, 3);
+  options += `<g transform="translate(219 330) rotate(3)">${discussion}</g>`;
+  let paper = rect(0, 0, 78, 89, 5, t.card, t.free, 2.5);
+  paper += line('M14 22 H56 M14 35 H50 M14 48 H43', t.free, 2.8);
+  paper += `<path d="m46 71 4 -15 29 -35 8 7 -29 35 Z" fill="${t.freeSoft}" stroke="${t.free}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  options += `<g transform="translate(393 326) rotate(9 39 45)">${paper}</g>`;
+  b += layer('formats', beat === 0, options);
+
+  let before = label(36, 292, 'Ordinary brief');
+  before += T(524, 292, 'Your maybe became an order.', { size: TYPE.body, weight: 600, fill: t.no, anchor: 'end' });
+  before += words(36, 332, 'Prepare a slide deck for the workshop.', { size: TYPE.h - 1, weight: 600 });
+  before += line('M36 356 H524', t.line, 1.5);
+  let deck = line('M44 434 Q137 425 211 438 T390 435', t.line, 2);
+  deck += slide(410, 392, 0.91, true);
+  before += layer('deck', beat === 1, deck);
+  b += layer('ordinary', animated || beat >= 1, before);
+
+  let after = label(36, 391, 'Brief with Kitestring', t.ink);
+  // A knot marks the held decision, an open ring the optional format. The text
+  // carries the distinction for readers who cannot distinguish the colours.
+  after += `<circle cx="44" cy="419" r="6" fill="${t.held}"/>`;
+  after += words(62, 428, 'Decided', { size: TYPE.body, weight: 700, fill: t.held });
+  after += words(165, 428, 'Free workshop. Room booked', { size: TYPE.body });
+  after += words(165, 454, 'for Tuesday.', { size: TYPE.body });
+  after += `<circle cx="44" cy="476" r="6" fill="none" stroke="${t.free}" stroke-width="2.5"/>`;
+  after += words(62, 484, 'Open', { size: TYPE.body, weight: 700, fill: t.free });
+  after += words(165, 484, 'Slides are one option.', { size: TYPE.body, weight: 650, fill: t.free });
+  b += layer('decision', animated || beat === 2, after);
+
+  return { w, h, body: b, defs: css, bg: t.card,
+    title: 'Maybe use slides? A Kitestring workshop illustration',
+    desc: 'A free workshop has a room booked for Tuesday. The request asks, “Maybe use slides?” The ordinary brief orders a slide deck. Your maybe became an order. With Kitestring, the free workshop and Tuesday booking stay decided. Slides are one option.' };
+}
+
 // ---------------------------------------------------------------- build
-const PICTURES = { hero, difference, 'how-it-works': howItWorks, 'round-trip': roundTrip, 'five-lines': fiveLines, proof, 'why-always-loaded': whyLoaded, map, roadmap, 'ask-once-more': askOnceMore, 'ask-once-more-result': askOnceMoreResult, mark };
+const PICTURES = { hero, difference, 'how-it-works': howItWorks, 'round-trip': roundTrip, 'five-lines': fiveLines, proof, 'why-always-loaded': whyLoaded, map, roadmap, 'ask-once-more': askOnceMore, 'ask-once-more-result': askOnceMoreResult, mark, workshop, 'workshop-still': (t) => workshop(t, 2) };
+
+// Git can check out the same tracked SVG with LF or CRLF. Preserve its existing
+// bytes on a no-op build, and use the host line ending for fresh outputs.
+function writeSvg(file, svg) {
+  const previous = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  if (previous.replace(/\r\n/g, '\n') === svg) return;
+  const newline = previous ? (previous.includes('\r\n') ? '\r\n' : '\n') : EOL;
+  writeFileSync(file, svg.replace(/\n/g, newline));
+}
 
 mkdirSync(OUT, { recursive: true });
 const written = [];
@@ -894,25 +1010,43 @@ for (const [name, fn] of Object.entries(PICTURES)) {
     let svg = doc({ ...pic, t });
     if (pic.rx) svg = svg.replace(/rx="20"/g, `rx="${pic.rx}"`);
     const file = join(OUT, `${name}-${themeName}.svg`);
-    writeFileSync(file, svg);
+    writeSvg(file, svg);
     written.push({ file, w: pic.w, h: pic.h });
   }
 }
 const soc = social();
 const socFile = join(HERE, 'social-preview.svg');
-writeFileSync(socFile, doc({ ...soc, t: THEMES.dark }));
+writeSvg(socFile, doc({ ...soc, t: THEMES.dark }));
 written.push({ file: socFile, w: soc.w, h: soc.h });
 
-if (process.argv.includes('--png')) {
+if (!process.argv.includes('--svg-only')) {
+  const requirePng = process.argv.includes('--png');
+  const requireMedia = process.argv.includes('--media');
   const candidates = [process.env.BROWSER,
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
     'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium',
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
   const browser = candidates.find((p) => existsSync(p));
-  if (!browser) { console.error('No Edge or Chrome found; set BROWSER to its path.'); process.exit(1); }
-  const png = join(OUT, 'social-preview.png');
-  execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    `--window-size=${soc.w},${soc.h}`, `--screenshot=${png}`, `--user-data-dir=${join(tmpdir(), 'kitestring-render-profile')}`, pathToFileURL(socFile).href], { stdio: 'ignore' });
-  written.push({ file: png, w: soc.w, h: soc.h });
+  if (!browser) {
+    if (requirePng || requireMedia) throw new Error('Set BROWSER to an Edge or Chrome executable to render media.');
+    console.log('SVGs built. Set BROWSER to an Edge or Chrome executable to rebuild the PNGs and MP4.');
+  } else {
+    const ffmpeg = process.env.FFMPEG || 'ffmpeg';
+    const makeMovie = (!requirePng || requireMedia) && spawnSync(ffmpeg, ['-version'], { stdio: 'ignore', windowsHide: true }).status === 0;
+    if (requireMedia && !makeMovie) throw new Error('Set FFMPEG to an ffmpeg executable with libx264 to export the MP4.');
+    const profile = mkdtempSync(join(tmpdir(), 'kitestring-social-'));
+    const png = join(OUT, 'social-preview.png');
+    try {
+      execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+        `--window-size=${soc.w},${soc.h}`, `--screenshot=${png}`, `--user-data-dir=${profile}`, pathToFileURL(socFile).href], { stdio: 'ignore', windowsHide: true });
+    } finally {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    }
+    written.push({ file: png, w: soc.w, h: soc.h });
+    exportWorkshop({ ...WORKSHOP, browser, ffmpeg: makeMovie ? ffmpeg : null, out: OUT,
+      render: (beat) => doc({ ...workshop(THEMES.light, beat), t: THEMES.light }) });
+    console.log('Rendered workshop-still.png' + (makeMovie ? ' and workshop.mp4' : ''));
+    if (!requirePng && !makeMovie) console.log('Set FFMPEG to an ffmpeg executable to rebuild workshop.mp4.');
+  }
 }
 for (const f of written) console.log(`${f.w}x${f.h}  ${f.file}`);
