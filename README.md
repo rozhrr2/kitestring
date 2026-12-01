@@ -483,7 +483,7 @@ These are intentions, not promises, and there are no dates.
 
 ## Who made it
 
-Built in one working session by two models working as a pair. Claude Fable 5.2 directed and decided. GPT 6.2 Astra brainstormed, judged blind, checked the text, and built the installers and the replay kit. The repo's owner set the goal and made the decisions.
+Built in one day, over several working sessions, by two models working as a pair. Claude Fable 5.2 directed and decided, and Claude Opus 5.5 after the launch. GPT 6.2 Astra brainstormed, judged blind, checked the text, and built the installers, the replay kit, the finished-work test bench and the animation. The repo's owner set the goal and made the decisions.
 
 This page follows patterns from W3C's guidance on [making content usable for people with cognitive and learning disabilities](https://www.w3.org/TR/coga-usable/): the purpose first, short steps, one action each, and detail behind a click.
 

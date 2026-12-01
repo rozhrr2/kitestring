@@ -72,7 +72,7 @@ You hold the string; the kite finds the wind. The string is your goal. The fligh
 They follow W3C's patterns for cognitive accessibility: the answer first, short paragraphs, one action per step, headings that say what a section does. There is no research showing that this layout is proven for ADHD, so this repo does not claim it. See the [reading list](sources.md).
 
 **Who made it?**
-It was built in one working session by two models as a pair: Claude Fable 5.2 directed and decided, and GPT 6.2 Astra brainstormed, judged blind, checked the text, and built the installers and the replay kit. A person set the goal and made the decisions.
+It was built in one day, over several working sessions, by two models as a pair: Claude Fable 5.2 directed and decided, and Claude Opus 5.5 after the launch; GPT 6.2 Astra brainstormed, judged blind, checked the text, and built the installers, the replay kit, the finished-work test bench and the animation. A person set the goal and made the decisions.
 
 **What is the licence?**
 MIT. See [LICENSE](../LICENSE).
