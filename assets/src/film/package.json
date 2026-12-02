@@ -1,0 +1,8 @@
+{
+  "name": "kitestring-receipt-film",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {"build": "node build.cjs"},
+  "dependencies": {"gsap":"3.15.1","hyperframes":"0.10.4"}
+}

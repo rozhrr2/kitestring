@@ -14,26 +14,24 @@
 
 [![Offline checks](https://github.com/rozhrr2/kitestring/actions/workflows/test.yml/badge.svg)](https://github.com/rozhrr2/kitestring/actions/workflows/test.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-## See the idea in ten seconds
+## See the idea in fourteen seconds
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/workshop-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workshop-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workshop-dark.svg">
-  <img src="assets/workshop-light.svg" width="640" alt="Workshop illustration. “Maybe use slides?” The ordinary brief requires a slide deck. Its caption reads “Your maybe became an order.” The Kitestring brief keeps the workshop free and the room booked for Tuesday. Slides are one option.">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/receipt-still-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/receipt-still-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/receipt-dark.webp">
+  <img src="assets/receipt-light.webp" width="640" alt="Illustration, then a real result. You asked: “Keep my draft after refresh.” Your agent's brief to a worker says “Install Redis.” Who ordered Redis? With Kitestring the brief keeps your sentence, adds “Storage is your call.”, and the Redis idea comes on a separate strip headed “What I added that you did not say”, which you tear off. Then one real request: with a plain instruction an agent wrote “do not add ideas of your own without asking me” (Room 1 to 2); with Kitestring it wrote “If you see a better way to reach the same goal, take it and tell me why in a line.” (Room 5, both judges). The full text follows.">
 </picture>
 
 > [!NOTE]
-> This workshop example is an illustration written for this page. It is not output from a run. The real quotes, with their scenario, are in [See the proof](#see-the-proof).
+> The ticket printer is an illustration written for this page, not output from a run. The brief lines and Room scores in the second half are real, from [one real request](docs/evidence.md#1-a-real-request). In a separate test of [finished work](docs/evidence.md#6-finished-work), the results came out about equal.
 
 <details>
-<summary><b>The same example as text</b></summary>
+<summary><b>The same film as text</b></summary>
 
-| | What the agent's brief says |
-|---|---|
-| **Your request** | "Help me plan a free workshop. I booked the room for Tuesday. Maybe use slides?" |
-| **Without the rule** | "Prepare a slide deck for the workshop." Your *maybe* became an order. |
-| **With Kitestring** | "Decided: the workshop is free, and the room is booked for Tuesday. Slides are one option; pick the format that fits and tell me why in a line." |
+**Illustration.** You asked: "Keep my draft after refresh." The brief your agent hands a worker says: "Install Redis." Who ordered Redis? With Kitestring, the brief carries your sentence as you wrote it and adds "Storage is your call." The agent's own idea comes on a separate strip headed "What I added that you did not say": Redis. You tear it off.
+
+**One real request.** The plain instruction was "Give the model the goal and let it choose the approach." An agent's brief written under it said "do not add ideas of your own without asking me". A Kitestring brief said "If you see a better way to reach the same goal, take it and tell me why in a line." The blind judges scored the plain replies 1 to 2 of 5 for Room and both Kitestring replies 5 of 5. Room asks what the model is free to decide, and whether it would offer a better idea; [See the proof](#see-the-proof) explains the scores.
 
 </details>
 
@@ -509,7 +507,7 @@ This page follows patterns from W3C's guidance on [making content usable for peo
 
 ## Licence and sources
 
-[MIT](LICENSE). Copy it, change it, ship it. The full reading list: [docs/sources.md](docs/sources.md).
+[MIT](LICENSE). Copy it, change it, ship it. The full reading list: [docs/sources.md](docs/sources.md). The animation was made with HyperFrames and GSAP; its sources, licences and how to rebuild it are in [assets/src/film](assets/src/film/README.md).
 
 <details>
 <summary><b>Sources behind the rule</b></summary>
