@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="Kitestring: Hold the goal. Let it fly. Five lines that teach your coding agent to brief strong models, shown as a person holding the string of a kite." src="assets/hero-light.svg" width="100%">
+  <img alt="Kitestring. Hold the goal. Let it fly. Five lines to help your agent brief strong models. A person holds the string of a blue kite." src="assets/hero-light.svg" width="100%">
 </picture>
 
 **Kitestring is five lines of plain text for the file your coding agent reads in every chat.** Whenever the agent writes a prompt for another model, the rule asks it to carry your goal and your decisions in your own words, and to leave the model free to find a better way to reach them.

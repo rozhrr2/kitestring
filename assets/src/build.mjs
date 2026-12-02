@@ -233,32 +233,23 @@ function header(t, title, sub, w = 1000) {
 
 // 1. First screen
 function hero(t) {
-  const W = 1200, H = 560;
-  let b = `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
-  b += cloud(640, 110, 1.0, t) + cloud(1110, 330, 0.8, t);
-  b += `<path d="M0 492 C 260 470, 520 505, 760 488 S 1060 470, 1200 482 L1200 ${H} L0 ${H} Z" fill="${t.ground}"/>`;
-  b += `<path d="M0 492 C 260 470, 520 505, 760 488 S 1060 470, 1200 482" fill="none" stroke="${t.groundLine}" stroke-width="2"/>`;
-  const kx = 990, ky = 170, ks = 1.15, kr = -12;
-  const p = person(820, 500, t, 1.0);
-  const at = kitePoint(kx, ky, ks, kr, KITE.bridle);
-  b += kiteString(p.hand[0], p.hand[1], at[0], at[1], t, { sag: 0.1, w: 4 }).svg;
-  b += kite(kx, ky, ks, kr, t);
-  b += p.svg;
-  b += T(72, 205, 'Kitestring', { size: 100, weight: 800, fill: t.ink, ls: -1 });
-  b += `<text x="76" y="282" font-size="46" font-weight="700"><tspan fill="${t.held}">Hold the goal.</tspan><tspan fill="${t.free}"> Let it fly.</tspan></text>`;
-  b += P(76, 360, ['Five lines that teach your coding agent', 'to brief strong models.'], 640, { size: 34, fill: t.ink, lh: 46 }).svg;
-  // legend: string = your goal, kite = the model's flight
-  const ly = 456;
-  b += `<path d="M78 ${ly - 8} q 22 10 44 0" fill="none" stroke="${t.held}" stroke-width="4.5" stroke-linecap="round"/>`;
-  b += T(136, ly, 'the string: your goal', { size: 26, fill: t.ink });
-  b += kite(452, ly - 12, 0.2, -12, t, { tail: false });
-  b += T(476, ly, 'the flight: the model’s', { size: 26, fill: t.ink });
-  const defs = `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.sky1}"/><stop offset="1" stop-color="${t.sky2}"/></linearGradient>`;
-  return {
-    w: W, h: H, defs, body: b,
-    title: 'Kitestring: Hold the goal. Let it fly.',
-    desc: 'A person on the ground holds the string of a kite flying high. Text: Kitestring. Hold the goal. Let it fly. Five lines that teach your coding agent to brief strong models. The string is your goal; the flight is the model’s.',
-  };
+  const w = 640, h = 288;
+  const defs = `<linearGradient id="sky" x2="0" y2="1"><stop stop-color="${t.sky1}"/><stop offset="1" stop-color="${t.sky2}"/></linearGradient>`;
+  let b = `<rect width="${w}" height="${h}" fill="url(#sky)"/>`;
+  b += cloud(401, 54, 0.58, t) + cloud(635, 161, 0.48, t);
+  const horizon = 'M0 269 C115 264 172 280 303 266 S507 251 640 263';
+  b += `<path d="${horizon} V288 H0 Z" fill="${t.ground}"/><path d="${horizon}" fill="none" stroke="${t.groundLine}" stroke-width="1.5"/>`;
+  const p = person(439, 263, t, 0.60);
+  const flight = { x: 553, y: 69, scale: 0.67, angle: 14 };
+  const tie = kitePoint(flight.x, flight.y, flight.scale, flight.angle, KITE.bridle);
+  b += kiteString(...p.hand, ...tie, t, { sag: 0.14, w: 2.9 }).svg;
+  b += kite(flight.x, flight.y, flight.scale, flight.angle, t) + p.svg;
+  b += T(27, 92, 'Kitestring', { size: 76, weight: 800, ls: -2.6, fill: t.ink });
+  b += `<text x="31" y="147" font-size="36" font-weight="700"><tspan fill="${t.held}">Hold the goal.</tspan><tspan fill="${t.free}"> Let it fly.</tspan></text>`;
+  b += P(31, 202, ['Five lines to help your', 'agent brief strong models.'], 395,
+    { size: 31, lh: 37, fill: t.ink }).svg;
+  return { w, h, body: b, defs, title: 'Kitestring. Hold the goal. Let it fly.',
+    desc: 'Five lines to help your agent brief strong models. A person holds the coral string of a blue kite.' };
 }
 
 // 2. The difference
